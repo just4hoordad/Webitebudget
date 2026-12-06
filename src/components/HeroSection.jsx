@@ -185,7 +185,7 @@ export default function HeroSection({ onOpenIntro }) {
 
           {/* CTA Buttons */}
           <motion.div variants={itemVariants} className="bba-acts sm:flex-row">
-            <Link to="/budget" className="bba-btn bba-b1 flex-1 px-5">
+            <Link to="/budget#plan-form" className="bba-btn bba-b1 flex-1 px-5">
               <span className="bba-hero-badge">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2l2.4 5.1L20 8l-4 3.9.9 5.6L12 14.9 7.1 17.5 8 11.9 4 8l5.6-.9z"/></svg>
                 {t("free") || "Free"}

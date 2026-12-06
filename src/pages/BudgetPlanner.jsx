@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import BudgetForm from "@/components/BudgetForm";
 import EditionPreview from '@/components/editions/EditionPreview';
 import AdSlot from "@/components/ads/AdSlot";
@@ -10,6 +12,29 @@ import { modeText } from "@/lib/translations_modes";
 export default function BudgetPlanner() {
   const { currentLanguage } = useLanguage();
   const m = modeText(currentLanguage?.code);
+  const location = useLocation();
+
+  // Arriving via "Start planning" (#plan-form): land on the planning section,
+  // then briefly peek upward so the user sees the budget section is above.
+  useEffect(() => {
+    if (location.hash !== "plan-form") return;
+    let t1, t2, t3;
+    const run = () => {
+      const el = document.getElementById("plan-form");
+      if (!el) return;
+      el.scrollIntoView({ block: "start", behavior: "instant" });
+      const topY = window.scrollY;
+      t1 = setTimeout(() => {
+        window.scrollTo({ top: Math.max(0, topY - 150), behavior: "smooth" });
+        t2 = setTimeout(() => {
+          window.scrollTo({ top: topY, behavior: "smooth" });
+        }, 650);
+      }, 320);
+    };
+    t3 = setTimeout(run, 80);
+    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
+  }, [location.pathname, location.hash]);
+
   return (
     <div data-screen="budget" className="space-y-5">
       <div className="bba-t bg-[#FF3E7F] text-white space-y-2">
