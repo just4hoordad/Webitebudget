@@ -1,9 +1,9 @@
 import {useState} from 'react';
-import {ArrowRight,ReceiptText,CookingPot,MapPin} from 'lucide-react';
+import {ArrowRight,ReceiptText,NotebookPen,CookingPot,MapPin} from 'lucide-react';
 import {Dialog,DialogContent,DialogTitle} from '@/components/ui/dialog';
 export default function EditionIntro({theme,copy:c,onComplete,onStart}) {
  const [step,setStep]=useState(0), rows=[1,2,3,4].filter(i=>c[`step${i}Title`]);
- const Mark={basket:ReceiptText,prep:CookingPot,market:MapPin}[theme];
+ const Mark={basket:ReceiptText,field:NotebookPen,prep:CookingPot,market:MapPin}[theme];
  return <Dialog open onOpenChange={v=>{if(!v)onComplete()}}><DialogContent aria-describedby={undefined} className="edition-intro max-h-[90dvh] w-[94vw] overflow-y-auto">
    <header><Mark/><DialogTitle>BudgetBite</DialogTitle></header>
    {theme==='prep'&&<div className="station-tabs">{rows.map((n,i)=><button type="button" key={n} aria-label={c[`step${n}Title`]} aria-pressed={step===i} onClick={()=>setStep(i)}>0{n}</button>)}</div>}

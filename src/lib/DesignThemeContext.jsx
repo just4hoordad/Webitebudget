@@ -5,6 +5,7 @@ const DesignThemeContext = createContext();
 export const DESIGN_THEMES = [
   { key: "bento", className: "theme-bento" },
   { key: "basket", className: "theme-basket" },
+  { key: "field", className: "theme-field" },
   { key: "prep", className: "theme-prep" },
   { key: "market", className: "theme-market" },
 ];

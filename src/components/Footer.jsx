@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
-import { CookingPot, ShoppingCart, Store } from "lucide-react";
+import { CookingPot, NotebookPen, ReceiptText, ShoppingCart, Store } from "lucide-react";
 import { useDesignTheme } from "@/lib/DesignThemeContext";
 import { useLanguage } from "@/lib/LanguageContext";
 
 export default function Footer() {
   const { t } = useLanguage();
   const { theme } = useDesignTheme();
-  const alternate = theme === 'prep' || theme === 'market';
-  const Mark = theme === 'prep' ? CookingPot : Store;
+  const alternate = theme !== 'bento';
+  const Mark = { basket: ReceiptText, field: NotebookPen, prep: CookingPot, market: Store }[theme];
   return (
     <footer className={`mt-14 border-t-[3px] border-[#111827] dark:border-[#78a71b] pt-10 pb-4${alternate ? ' edition-end' : ''}`}>
       <div className="space-y-8">

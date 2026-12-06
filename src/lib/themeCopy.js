@@ -8,8 +8,12 @@ const COPY = {
     de: { chooserHeading: "Wie möchtest du planen?", modesLabel: "2 Spielmodi", primaryGroup: "🎮 Spielmodi", secondaryGroup: "✨ Arcade-Hub", quickLoad: "💾 Schnellladen", howItWorks: "▶ So funktioniert's", smartBadge: "Smart Grocery Arcade" },
   },
   basket: {
-    en: { chooserHeading: "What's on your list?", modesLabel: "2 ways to shop", primaryGroup: "🧾 Your list", secondaryGroup: " pantry & more", quickLoad: "↩ Last receipt", howItWorks: "▶ How it works", smartBadge: "Smart grocery receipts" },
-    de: { chooserHeading: "Was steht auf deiner Liste?", modesLabel: "2 Wege zum Einkauf", primaryGroup: "🧾 Deine Liste", secondaryGroup: " Vorrat & mehr", quickLoad: "↩ Letzter Bon", howItWorks: "▶ So funktioniert's", smartBadge: "Smarte Einkaufsbons" },
+    en: { chooserHeading: "What's on your list?", modesLabel: "2 ways to shop", primaryGroup: "🧾 Your list", secondaryGroup: " pantry & more", quickLoad: "↩ Last receipt", howItWorks: "▶ How it works", smartBadge: "Corner Store Journal" },
+    de: { chooserHeading: "Was steht auf deiner Liste?", modesLabel: "2 Wege zum Einkauf", primaryGroup: "🧾 Deine Liste", secondaryGroup: " Vorrat & mehr", quickLoad: "↩ Letzter Bon", howItWorks: "▶ So funktioniert's", smartBadge: "Corner Store Journal" },
+  },
+  field: {
+    en: { chooserHeading: 'Notes for your next shop', modesLabel: '2 ways to plan', primaryGroup: 'Notebook', secondaryGroup: 'Pantry & more', quickLoad: 'Last notes', howItWorks: '▶ How it works', smartBadge: 'Basket Field Notes' },
+    de: { chooserHeading: 'Notizen für deinen nächsten Einkauf', modesLabel: '2 Wege zum Plan', primaryGroup: 'Notizbuch', secondaryGroup: 'Vorrat & mehr', quickLoad: 'Letzte Notizen', howItWorks: '▶ So funktioniert’s', smartBadge: 'Basket Field Notes' },
   },
   prep: {
     en: { chooserHeading: "Where do you want to start?", modesLabel: "2 workstations", primaryGroup: " Prep stations", secondaryGroup: " pantry & more", quickLoad: "↩ Last session", howItWorks: "▶ How it works", smartBadge: "Prep station" },
@@ -37,6 +41,10 @@ const ACTIONS = {
   basket: {
     en: { action1: "Build a grocery list", action2: "Plan meals for the week", mode1Tag: "Line 01", mode2Tag: "Line 02" },
     de: { action1: "Einkaufsliste erstellen", action2: "Mahlzeiten für die Woche planen", mode1Tag: "Zeile 01", mode2Tag: "Zeile 02" },
+  },
+  field: {
+    en: { action1: 'Make a shopping list', action2: 'Plan the week’s meals', mode1Tag: 'List 01', mode2Tag: 'Plan 02' },
+    de: { action1: 'Einkaufsliste erstellen', action2: 'Mahlzeiten für die Woche planen', mode1Tag: 'Liste 01', mode2Tag: 'Plan 02' },
   },
   prep: {
     en: { action1: "Make my shopping list", action2: "Build my meal plan", mode1Tag: "Station 01", mode2Tag: "Station 02" },

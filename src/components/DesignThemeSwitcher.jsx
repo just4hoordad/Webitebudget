@@ -1,19 +1,20 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Palette, Check, Receipt, ChefHat, MapPin, Gamepad2 } from "lucide-react";
+import { Palette, Check, Receipt, NotebookPen, ChefHat, MapPin, Gamepad2 } from "lucide-react";
 import { useDesignTheme, DESIGN_THEMES } from "@/lib/DesignThemeContext";
 import { useLanguage } from "@/lib/LanguageContext";
 
 const THEME_META = {
   bento: { icon: Gamepad2, swatch: "#78a71b", ring: "#111827" },
-  basket: { icon: Receipt, swatch: "#FAE7A3", ring: "#262A21" },
+  basket: { icon: Receipt, swatch: "#F8F0E3", ring: "#963B2B" },
+  field: { icon: NotebookPen, swatch: "#ECF0E7", ring: "#34533C" },
   prep: { icon: ChefHat, swatch: "#103F43", ring: "#103F43" },
   market: { icon: MapPin, swatch: "#E5DBFA", ring: "#432352" },
 };
 
 const LABELS = {
-  en: { trigger: "Change design", title: "Pick a look", bento: "Bento Arcade", basket: "Basket & Receipt", prep: "Prep Station", market: "Fresh Market Map", desc: "Switches the whole app instantly — your inputs stay put." },
-  de: { trigger: "Design ändern", title: "Look wählen", bento: "Bento Arcade", basket: "Kasse & Bon", prep: "Zubereitungsstation", market: "Frischer Markt", desc: "Wechselt die ganze App sofort — deine Eingaben bleiben erhalten." },
+  en: { trigger: "Change design", title: "Pick a look", bento: "Bento Arcade", basket: "Corner Store Journal", field: "Basket Field Notes", prep: "Prep Station", market: "Fresh Market Map", desc: "Switches the whole app instantly — your inputs stay put." },
+  de: { trigger: "Design ändern", title: "Look wählen", bento: "Bento Arcade", basket: "Corner Store Journal", field: "Basket Field Notes", prep: "Zubereitungsstation", market: "Frischer Markt", desc: "Wechselt die ganze App sofort — deine Eingaben bleiben erhalten." },
 };
 
 export default function DesignThemeSwitcher({ variant = "full", className = "" }) {

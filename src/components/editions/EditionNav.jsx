@@ -1,12 +1,12 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, ReceiptText, CookingPot, Store } from 'lucide-react';
+import { Menu, ReceiptText, NotebookPen, CookingPot, Store } from 'lucide-react';
 import DesignThemeSwitcher from '@/components/DesignThemeSwitcher';
 import { useLanguage } from '@/lib/LanguageContext';
 
 export default function EditionNav({theme, items, onMenu}) {
   const {pathname} = useLocation();
   const {t} = useLanguage();
-  const Mark = {basket:ReceiptText,prep:CookingPot,market:Store}[theme];
+  const Mark = {basket:ReceiptText,field:NotebookPen,prep:CookingPot,market:Store}[theme];
   return <header className="edition-nav">
     <div className="edition-mast"><Link to="/" className="edition-brand"><Mark aria-hidden="true"/>BudgetBite</Link><div className="edition-tools"><DesignThemeSwitcher variant="icon"/><button type="button" onClick={onMenu} aria-label={t('more') || 'Menu'}><Menu/></button></div></div>
     <nav className="edition-links" aria-label={t('home')}>

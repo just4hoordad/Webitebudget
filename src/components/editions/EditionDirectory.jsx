@@ -19,7 +19,7 @@ export default function EditionDirectory({theme,path}) {
     };scan();const obs=new MutationObserver(changes=>{if(changes.some(c=>!ref.current?.contains(c.target))){clearTimeout(timer);timer=setTimeout(scan,100)}});
     obs.observe(main,{childList:true,subtree:true,characterData:true}); return()=>{obs.disconnect();clearTimeout(timer)};
   },[path,currentLanguage?.code,theme]);
-  const de=currentLanguage?.code==='de'; const title=theme==='basket'?(de?'Bonregister':'Receipt index'):theme==='prep'?(de?'Arbeitsbereiche':'Work areas'):(de?'Standplan':'Stall directory');
-  const Icon=theme==='basket'?ListTree:theme==='prep'?CornerDownRight:MapPin;
+  const de=currentLanguage?.code==='de'; const title=theme==='basket'?(de?'Inhalt':'In this section'):theme==='field'?(de?'Notizbuchregister':'Notebook index'):theme==='prep'?(de?'Arbeitsbereiche':'Work areas'):(de?'Standplan':'Stall directory');
+  const Icon=theme==='basket'||theme==='field'?ListTree:theme==='prep'?CornerDownRight:MapPin;
   return <div ref={ref} className="edition-directory">{items.length>1&&<details key={path}><summary><Icon size={16}/>{title}<span>{String(items.length).padStart(2,'0')}</span></summary><nav aria-label={title}>{items.map(({el,label},i)=><button key={label} type="button" onClick={()=>{ref.current.querySelector('details').open=false;el.scrollIntoView({block:'start'});el.tabIndex=-1;el.focus({preventScroll:true})}}><small>{String(i+1).padStart(2,'0')}</small>{label}</button>)}</nav></details>}</div>;
 }
