@@ -5,15 +5,14 @@ import { useLanguage } from "@/lib/LanguageContext";
 import { useDesignTheme } from "@/lib/DesignThemeContext";
 import { designThemeCopy } from "@/lib/themeCopy";
 import HeroJourneyAnimation from "./visuals/HeroJourneyAnimation";
-import { Trophy } from "lucide-react";
+import { Trophy, Sparkles, Hand, MoveDownRight } from "lucide-react";
 
 function HeroPointers() {
   const sparkles = [
-    { top: "8%", left: "6%", d: 0, s: 0.9 },
-    { top: "16%", left: "88%", d: 0.4, s: 0.7 },
-    { top: "70%", left: "4%", d: 0.2, s: 1.1 },
-    { top: "82%", left: "92%", d: 0.6, s: 0.8 },
-    { top: "44%", left: "94%", d: 0.8, s: 0.6 },
+    { top: "10%", left: "8%", d: 0, s: 0.9 },
+    { top: "20%", left: "86%", d: 0.5, s: 0.7 },
+    { top: "72%", left: "6%", d: 0.3, s: 1 },
+    { top: "86%", left: "90%", d: 0.7, s: 0.8 },
   ];
   return (
     <div className="bba-hero-pointers" aria-hidden="true">
@@ -23,50 +22,27 @@ function HeroPointers() {
           className="bba-spark"
           style={{ top: sp.top, left: sp.left }}
           animate={{ scale: [0, 1.15, 0], opacity: [0, 1, 0], rotate: [0, 180] }}
-          transition={{ duration: 2.2, repeat: Infinity, delay: sp.d, ease: "easeInOut" }}
+          transition={{ duration: 2.4, repeat: Infinity, delay: sp.d, ease: "easeInOut" }}
         >
-          <svg viewBox="0 0 24 24" style={{ width: `${18 * sp.s}px`, height: `${18 * sp.s}px` }} fill="#FFB020" stroke="#111827" strokeWidth="1.5" strokeLinejoin="round">
-            <path d="M12 2l2.6 6.8L21.5 12l-6.9 3.2L12 22l-2.6-6.8L2.5 12l6.9-3.2z" />
-          </svg>
+          <Sparkles style={{ width: `${20 * sp.s}px`, height: `${20 * sp.s}px` }} className="bba-spark-icon" />
         </motion.span>
       ))}
-      {/* Pointing hand - top left, pointing down-right toward button */}
+      {/* Pointing hand - left side, pointing toward button */}
       <motion.div
-        className="bba-point-hand bba-point-hand-tl"
-        animate={{ x: [0, 8, 0], y: [0, 6, 0], rotate: [-8, 4, -8] }}
+        className="bba-point-hand bba-point-hand-l"
+        animate={{ x: [0, 6, 0], y: [0, 4, 0], rotate: [-12, 2, -12] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
       >
-        <svg viewBox="0 0 48 48" fill="none" stroke="#111827" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M14 8c0 6 0 10 0 14a4 4 0 0 0 8 0v-6c0-2 1-3 3-3" fill="#FFB020" />
-          <path d="M22 16c2-2 6-2 8 0" fill="none" />
-          <path d="M30 30l8 8M30 38l8-8" fill="none" />
-        </svg>
+        <Hand className="bba-pointer-icon" />
       </motion.div>
-      {/* Curved arrow from right side pointing to button */}
-      <motion.svg
+      {/* Arrow pointing down toward button */}
+      <motion.div
         className="bba-point-arrow"
-        viewBox="0 0 120 80"
-        animate={{ x: [4, 0, 4], opacity: [0.5, 1, 0.5] }}
-        transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-        fill="none"
-        stroke="#FF3E7F"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        animate={{ y: [-4, 4, -4], opacity: [0.6, 1, 0.6] }}
+        transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
       >
-        <path d="M110 8C70 8 40 30 18 58" strokeDasharray="6 8" />
-        <path d="M28 50L14 62L30 64" fill="none" />
-      </motion.svg>
-      {/* Small wavy trail dots leading to button */}
-      <div className="bba-point-trail" aria-hidden="true">
-        {[0, 1, 2, 3].map((i) => (
-          <motion.span
-            key={i}
-            animate={{ opacity: [0.2, 1, 0.2], scale: [0.8, 1.3, 0.8] }}
-            transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.18, ease: "easeInOut" }}
-          />
-        ))}
-      </div>
+        <MoveDownRight className="bba-pointer-icon" />
+      </motion.div>
     </div>
   );
 }
