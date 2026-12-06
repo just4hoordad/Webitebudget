@@ -324,9 +324,9 @@ export default function BudgetForm() {
               <div className="rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4 space-y-4">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <label className="budget-input-label text-sm font-medium text-foreground">{t("budgetLabel")}</label>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <BudgetInput value={budget[0]} onChange={withStepInput("basics", (value) => setBudget([value]))} compact />
-                    <span className="text-xl font-black text-muted-foreground">/</span>
+                    <span className="text-xl font-black text-muted-foreground shrink-0">/</span>
                     <DurationInput value={Number(days) || 1} onChange={setDays} max={maxDays} compact />
                   </div>
                 </div>

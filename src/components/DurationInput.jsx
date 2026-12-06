@@ -21,7 +21,7 @@ export default function DurationInput({ value, onChange, label, onCommit, max = 
   }, [max]);
 
   const pill = (
-    <div className="edition-duration-value flex items-center gap-1.5 bg-[#7DD3FC] text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0_#111827] font-heading font-black text-xl px-3 py-1 rounded-xl">
+    <div className="edition-duration-value inline-flex items-center gap-1.5 shrink-0 bg-[#7DD3FC] text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0_#111827] font-heading font-black text-xl px-3 py-1 rounded-xl">
       <CalendarDays className="h-4 w-4 shrink-0" />
       <input
         id={id}
@@ -39,9 +39,9 @@ export default function DurationInput({ value, onChange, label, onCommit, max = 
         }}
         onBlur={() => { setDraft(String(value)); if (value >= 1) onCommit?.(); }}
         onKeyDown={e => { if (onCommit && e.key === "Enter") e.currentTarget.blur(); }}
-        className="w-12 bg-transparent text-[#111827] font-heading font-black text-xl focus:outline-none text-right"
+        className="w-10 shrink-0 bg-transparent text-[#111827] font-heading font-black text-xl focus:outline-none text-right"
       />
-      <span className="text-xs font-extrabold uppercase">{t("days") || "days"}</span>
+      <span className="text-xs font-extrabold uppercase whitespace-nowrap shrink-0">{t("days") || "days"}</span>
     </div>
   );
 

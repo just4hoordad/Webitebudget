@@ -35,7 +35,7 @@ export default function BudgetInput({ value, onChange, label, compact }) {
   useEffect(() => { setDraft(String(value)); }, [value]);
 
   const pill = (
-    <div className="edition-amount flex items-center gap-1 bg-[#FFB020] text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0_#111827] font-heading font-black text-xl px-3 py-1 rounded-xl">
+    <div className="edition-amount inline-flex items-center gap-1 shrink-0 bg-[#FFB020] text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0_#111827] font-heading font-black text-xl px-3 py-1 rounded-xl">
       <Euro className="h-5 w-5 shrink-0" />
       <input
         id={id}
@@ -51,7 +51,7 @@ export default function BudgetInput({ value, onChange, label, compact }) {
           if (!isNaN(val) && val > 0) onChange(Math.min(2400, val));
         }}
         onBlur={() => setDraft(String(value))}
-        className="w-20 bg-transparent text-[#111827] font-heading font-black text-xl focus:outline-none text-right"
+        className="w-16 shrink-0 bg-transparent text-[#111827] font-heading font-black text-xl focus:outline-none text-right"
       />
     </div>
   );
