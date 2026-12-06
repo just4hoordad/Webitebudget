@@ -19,6 +19,7 @@ import '@/components/editions/editions.css';
 import '@/components/editions/pages.css';
 import '@/components/editions/stations.css';
 import '@/components/editions/groceries.css';
+import '@/components/editions/editionSurfaces.css';
 import HomePage from "../pages/Home";
 import BudgetPlannerPage from "@/pages/BudgetPlanner";
 import { modeText } from "@/lib/translations_modes";

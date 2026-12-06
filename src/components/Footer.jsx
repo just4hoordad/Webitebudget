@@ -1,13 +1,22 @@
 import { Link } from "react-router-dom";
-import { ShoppingCart } from "lucide-react";
+import { CookingPot, ShoppingCart, Store } from "lucide-react";
+import { useDesignTheme } from "@/lib/DesignThemeContext";
 import { useLanguage } from "@/lib/LanguageContext";
 
 export default function Footer() {
   const { t } = useLanguage();
+  const { theme } = useDesignTheme();
+  const alternate = theme === 'prep' || theme === 'market';
+  const Mark = theme === 'prep' ? CookingPot : Store;
   return (
-    <footer className="mt-14 border-t-[3px] border-[#111827] dark:border-[#78a71b] pt-10 pb-4">
+    <footer className={`mt-14 border-t-[3px] border-[#111827] dark:border-[#78a71b] pt-10 pb-4${alternate ? ' edition-end' : ''}`}>
       <div className="space-y-8">
-        <div className="flex items-start gap-3">
+        {alternate ? (
+          <div className="edition-end-brand">
+            <Link to="/" className="edition-brand"><Mark aria-hidden="true" />BudgetBite</Link>
+            <p>{t('planSubtitle')}</p>
+          </div>
+        ) : <div className="flex items-start gap-3">
           <div className="h-10 w-10 rounded-xl bg-[#78a71b] border-[2.5px] border-[#111827] flex items-center justify-center shrink-0 shadow-[3px_3px_0_#111827]">
             <ShoppingCart className="h-[18px] w-[18px] text-[#111827]" />
           </div>
@@ -17,9 +26,9 @@ export default function Footer() {
             </p>
             <p className="text-xs font-medium text-muted-foreground mt-1.5 leading-relaxed max-w-xs">{t("planSubtitle")}</p>
           </div>
-        </div>
+        </div>}
 
-        <div className="grid grid-cols-3 gap-4 text-xs">
+        <div className="edition-end-links grid grid-cols-3 gap-4 text-xs">
           <div className="space-y-2.5">
             <p className="font-heading font-semibold text-foreground uppercase tracking-[0.14em] text-[11px]">
               {t("footerProduct") || "Product"}
