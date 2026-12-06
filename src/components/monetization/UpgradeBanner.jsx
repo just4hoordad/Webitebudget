@@ -1,6 +1,9 @@
 import { Crown, Sparkles } from "lucide-react";
+import {useLanguage} from '@/lib/LanguageContext';
 
 export default function UpgradeBanner({ onClick, variant = "sidebar" }) {
+  const {t,language}=useLanguage();
+  const price=new Intl.NumberFormat(language,{style:'currency',currency:'EUR'}).format(3.99);
   if (variant === "sheet") {
     return (
       <button
@@ -10,10 +13,10 @@ export default function UpgradeBanner({ onClick, variant = "sidebar" }) {
       >
         <span className="flex items-center gap-2 text-xs font-heading font-black text-[#F3F8E6]">
           <Crown className="h-4 w-4 text-[#FFB020] shrink-0" />
-          Unlock Pro Arcade · 15/mo
+          {t('unlockPro')} · 15/{t('month')}
         </span>
         <span className="px-2.5 py-0.5 rounded-full bg-[#FFB020] text-[#111827] text-[11px] font-heading font-black border border-[#111827] shrink-0">
-          €3.99/mo
+          {price}/{t('month')}
         </span>
       </button>
     );
@@ -26,10 +29,10 @@ export default function UpgradeBanner({ onClick, variant = "sidebar" }) {
     >
       <span className="flex items-center gap-1.5 text-xs font-heading font-black text-[#F3F8E6] truncate">
         <Sparkles className="h-3.5 w-3.5 text-[#FFB020] shrink-0" />
-        <span className="truncate">Unlock Pro</span>
+        <span className="truncate">{t('unlockPro')}</span>
       </span>
       <span className="px-2 py-0.5 rounded-full bg-[#FFB020] text-[#111827] text-[10px] font-heading font-black border border-[#111827] shrink-0">
-        €3.99/mo
+        {price}/{t('month')}
       </span>
     </button>
   );

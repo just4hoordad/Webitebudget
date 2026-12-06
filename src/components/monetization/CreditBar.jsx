@@ -1,9 +1,11 @@
 import { Leaf, Crown } from "lucide-react";
+import {useLanguage} from '@/lib/LanguageContext';
 import { useMonetization } from "@/lib/MonetizationContext";
 
 export default function CreditBar({ variant = "onLight", className = "" }) {
   const { credits, isPro, openWatchAd, openPricing } = useMonetization();
   const onGlass = variant === "onGlass";
+  const {t}=useLanguage();
 
   const wrapClass = onGlass
     ? "flex items-center justify-between gap-2 flex-wrap"
@@ -27,12 +29,12 @@ export default function CreditBar({ variant = "onLight", className = "" }) {
             onGlass ? "text-white/80" : "text-[#111827]/75 dark:text-muted-foreground"
           }`}
         >
-          {isPro ? "PRO LEFT" : "FREE GEN"}
+          {isPro ? `Pro · ${t('remaining')}` : t('freeGen')}
         </span>
       </div>
       {isPro ? (
         <span className="text-[11px] font-heading font-black bg-[#FFB020] text-[#111827] border-[1.5px] border-[#111827] px-2.5 py-0.5 rounded-full">
-          Ad-free 👑
+          {t('adFree')}
         </span>
       ) : (
         <div className="flex items-center gap-1.5 shrink-0">
@@ -41,7 +43,7 @@ export default function CreditBar({ variant = "onLight", className = "" }) {
             onClick={openWatchAd}
             className="h-7 inline-flex items-center px-2.5 rounded-full text-[11px] font-heading font-black bg-[#FFB020] text-[#111827] border-[1.5px] border-[#111827] shadow-[1.5px_1.5px_0_#111827] hover:translate-x-[1px] hover:translate-y-[1px] transition-transform"
           >
-            +1 Free
+            +1 · {t('watchAdGenerate')}
           </button>
           <button
             type="button"

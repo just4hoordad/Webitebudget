@@ -203,7 +203,7 @@ export default function ScrollIntro({ open, onComplete }) {
                     transition={{ duration: 2, repeat: Infinity }}
                     className="font-heading text-2xl font-black bg-white px-3 py-0.5 rounded-full border-2 border-[#111827]"
                   >
-                    €45 / {t('pbViewWeek')}
+                    {new Intl.NumberFormat(currentLanguage.code,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(45)} / {new Intl.NumberFormat(currentLanguage.code,{style:'unit',unit:'week',unitDisplay:'short'}).format(1)}
                   </motion.span>
                 </div>
                 <div className="h-3 rounded-full bg-white border-2 border-[#111827] overflow-hidden p-0.5">
