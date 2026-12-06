@@ -408,10 +408,12 @@ PREP GUIDE: In the same response, under "prep", write a short cooking guide for 
   ];
 
   const QuestBar = () => (
-    <div className="grid grid-cols-3 gap-2">
+    <div className="edition-plan-phases grid grid-cols-3 gap-2">
       {questStages.map((st) => (
         <div
           key={st.id}
+          aria-current={st.active ? 'step' : undefined}
+          data-complete={st.done}
           className={`flex items-center gap-2 px-3 py-2 rounded-2xl border-2 border-[#111827] dark:border-[#78a71b] text-xs font-heading font-black transition-all ${
             st.active
               ? `${st.bg} text-[#111827] shadow-[3px_3px_0_#111827] -translate-y-0.5`
@@ -484,7 +486,7 @@ PREP GUIDE: In the same response, under "prep", write a short cooking guide for 
         <div className="flex items-center justify-between gap-2">
           <button
             onClick={reset}
-            className="inline-flex items-center gap-1.5 text-xs font-heading font-extrabold text-[#111827] bg-white border-2 border-[#111827] shadow-[2px_2px_0_#111827] rounded-full px-3.5 py-1.5 hover:translate-x-[1px] hover:translate-y-[1px] transition-transform"
+            className="edition-planner-action inline-flex items-center gap-1.5 text-xs font-heading font-extrabold text-[#111827] bg-white border-2 border-[#111827] shadow-[2px_2px_0_#111827] rounded-full px-3.5 py-1.5 hover:translate-x-[1px] hover:translate-y-[1px] transition-transform"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> {t("back")}
           </button>
@@ -508,7 +510,7 @@ PREP GUIDE: In the same response, under "prep", write a short cooking guide for 
         <button
           type="button"
           onClick={() => setShowIntro(true)}
-          className="text-[11px] font-heading font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full border-2 border-[#111827] bg-[#FFB020] text-[#111827] shadow-[2px_2px_0_#111827] hover:translate-x-[1px] hover:translate-y-[1px] transition-transform"
+          className="edition-planner-action text-[11px] font-heading font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full border-2 border-[#111827] bg-[#FFB020] text-[#111827] shadow-[2px_2px_0_#111827] hover:translate-x-[1px] hover:translate-y-[1px] transition-transform"
         >
           ▶ How it works
         </button>

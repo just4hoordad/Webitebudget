@@ -10,13 +10,13 @@ export default function CreditBar({ variant = "onLight", className = "" }) {
     : "flex items-center justify-between gap-2 flex-wrap bg-white dark:bg-card text-[#111827] dark:text-foreground border-[2.5px] border-[#111827] dark:border-[#78a71b] shadow-[3px_3px_0_#111827] dark:shadow-[3px_3px_0_#000] rounded-2xl px-4 py-2.5";
 
   return (
-    <div className={`${wrapClass} ${className}`}>
+    <div className={`edition-credit-bar ${wrapClass} ${className}`} data-surface={variant} data-empty={!isPro && credits <= 0}>
       <div className="flex items-center gap-2 min-w-0">
         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FFB020] border-[1.5px] border-[#111827] text-[#111827] shrink-0">
           {isPro ? <Crown className="h-4 w-4" /> : <Leaf className="h-4 w-4" />}
         </span>
         <span
-          className={`font-heading ${onGlass ? "text-xl text-white" : "text-2xl"} font-black leading-none ${
+          className={`edition-credit-count font-heading ${onGlass ? "text-xl text-white" : "text-2xl"} font-black leading-none ${
             !onGlass && credits <= 0 && !isPro ? "text-[#FF3E7F]" : ""
           }`}
         >

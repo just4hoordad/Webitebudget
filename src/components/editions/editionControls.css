@@ -1,3 +1,5 @@
+@import './editionPlannerChrome.css';
+
 /* Shared controls consume the active edition's surfaces, including portalled dialogs.
    Bento keeps the original utility values and styling. */
 html:not(.theme-bento):is(.theme-basket,.theme-field,.theme-prep,.theme-market){

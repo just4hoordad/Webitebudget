@@ -43,7 +43,8 @@ export default function DesignThemeSwitcher({ variant = "full", className = "" }
         onClick={() => setOpen((o) => !o)}
         aria-label={L.trigger}
         title={L.trigger}
-        className={`inline-flex items-center justify-center gap-1.5 rounded-full border-[2.5px] border-[#111827] dark:border-[#78a71b] bg-card text-foreground shadow-[2px_2px_0_#111827] dark:shadow-[2px_2px_0_#000] font-heading font-extrabold hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_#111827] transition-all select-none ${
+        aria-expanded={open}
+        className={`edition-design-trigger inline-flex items-center justify-center gap-1.5 rounded-full border-[2.5px] border-[#111827] dark:border-[#78a71b] bg-card text-foreground shadow-[2px_2px_0_#111827] dark:shadow-[2px_2px_0_#000] font-heading font-extrabold hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_#111827] transition-all select-none ${
           isCompact ? "h-11 w-11 shrink-0" : "h-11 px-3.5 text-xs w-full"
         }`}
       >
@@ -58,7 +59,7 @@ export default function DesignThemeSwitcher({ variant = "full", className = "" }
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.96 }}
             transition={{ duration: 0.16, ease: [0.33, 1, 0.68, 1] }}
-            className="absolute z-[60] mt-2 w-[260px] rounded-2xl border-[2.5px] border-[#111827] dark:border-[#78a71b] bg-card shadow-[5px_5px_0_#111827] dark:shadow-[5px_5px_0_#000] p-2.5 space-y-1.5"
+            className="edition-design-menu absolute z-[60] mt-2 w-[260px] rounded-2xl border-[2.5px] border-[#111827] dark:border-[#78a71b] bg-card shadow-[5px_5px_0_#111827] dark:shadow-[5px_5px_0_#000] p-2.5 space-y-1.5"
             style={isCompact ? { right: 0 } : { left: 0, right: 0, marginInline: "auto" }}
           >
             <p className="px-1.5 pb-1 text-[10px] font-heading font-black uppercase tracking-[0.14em] text-muted-foreground">{L.title}</p>
@@ -71,6 +72,7 @@ export default function DesignThemeSwitcher({ variant = "full", className = "" }
                   key={t.key}
                   type="button"
                   onClick={() => { setTheme(t.key); setOpen(false); }}
+                  aria-pressed={active}
                   className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl border-2 transition-all ${
                     active
                       ? "border-[#111827] dark:border-[#78a71b] bg-[#78a71b]/15 shadow-[2px_2px_0_#111827] dark:shadow-[2px_2px_0_#000]"
