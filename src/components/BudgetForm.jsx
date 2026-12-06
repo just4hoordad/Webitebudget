@@ -304,7 +304,7 @@ export default function BudgetForm() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Left column - Plan Your Meals */}
         <div className="space-y-3">
-          <h3 className="font-heading font-black text-lg text-foreground px-1">{t("planYourMeals")}</h3>
+          <h3 id="plan-meals" className="font-heading font-black text-lg text-foreground px-1">{t("planYourMeals")}</h3>
           <Accordion type="single" collapsible value={openSection} onValueChange={selectSection} className="space-y-3">
         {/* ── Basics ── */}
         <AccordionItem id="step-basics" value="basics" className="scroll-mt-24 bba-t px-5 py-0 bg-card">

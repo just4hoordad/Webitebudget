@@ -25,7 +25,7 @@ export default function BudgetPlanner() {
     if (hash !== "plan-form") return;
     let t1, t2;
     const run = () => {
-      const el = document.getElementById("plan-form");
+      const el = document.getElementById("plan-meals");
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const stickyHeader = 56;
