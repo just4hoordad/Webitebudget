@@ -102,7 +102,7 @@ export default function Home() {
                 </svg>
               </div>
               <span className="text-[10px] font-heading font-black uppercase px-2.5 py-1 rounded-full bg-white border-2 border-[#111827] shadow-[2px_2px_0_#111827]">
-                🏷️ Price Engine
+                🏷️ {t('stores')}
               </span>
             </div>
             <div>
@@ -126,7 +126,7 @@ export default function Home() {
                 </svg>
               </div>
               <span className="text-[10px] font-heading font-black uppercase px-2.5 py-1 rounded-full bg-white border-2 border-[#111827] shadow-[2px_2px_0_#111827]">
-                🥑 Custom Macros
+                🥑 {t('nutritionNav')}
               </span>
             </div>
             <div>
@@ -150,7 +150,7 @@ export default function Home() {
                 </svg>
               </div>
               <span className="text-[10px] font-heading font-black uppercase px-2.5 py-1 rounded-full bg-white border-2 border-[#111827] shadow-[2px_2px_0_#111827]">
-                ✨ Zero Waste
+                ✨ {t('pbViewList')}
               </span>
             </div>
             <div>

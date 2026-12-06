@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause } from "lucide-react";
+import {useLanguage} from '@/lib/LanguageContext';
 import { useDesignTheme } from '@/lib/DesignThemeContext';
 import EditionStory from '@/components/editions/EditionStory';
 
@@ -19,6 +20,7 @@ export default function StoryStagePlayer({
   const { theme } = useDesignTheme();
   const [stage, setStage] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const {t}=useLanguage();
 
   const isRouteVisible = !activePath || location.pathname === activePath;
 
@@ -62,7 +64,7 @@ export default function StoryStagePlayer({
               type="button"
               onClick={() => setPlaying((p) => !p)}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F8E6] text-[#111827] border-2 border-[#111827] px-2.5 py-0.5 text-[11px] font-heading font-black shadow-[1.5px_1.5px_0_#111827] hover:bg-[#78a71b] transition-colors cursor-pointer"
-              aria-label={playing ? "Pause animation" : "Play animation"}
+              aria-label={t(playing ? 'pauseAnimation' : 'playAnimation')}
             >
               {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
               <span>{stage + 1}/{stages.length}</span>
@@ -201,7 +203,7 @@ export default function StoryStagePlayer({
               setPlaying((p) => !p);
             }}
             className="inline-flex items-center gap-1 rounded-full bg-white text-[#111827] border-2 border-[#111827] px-2 py-0.5 text-[10px] font-heading font-extrabold shadow-[1.5px_1.5px_0_#111827] hover:bg-[#F3F8E6]"
-            aria-label={playing ? "Pause animation" : "Play animation"}
+            aria-label={t(playing ? 'pauseAnimation' : 'playAnimation')}
           >
             {playing ? <Pause className="h-2.5 w-2.5" /> : <Play className="h-2.5 w-2.5" />}
             <span>{stage + 1}/{stages.length}</span>

@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import EditionIntro from '@/components/editions/EditionIntro';
+import { introLocale } from '@/lib/introLocale';
 import { useDesignTheme } from '@/lib/DesignThemeContext';
 import { useNavigate } from "react-router-dom";
 import { motion, useMotionValue, useTransform, useSpring, AnimatePresence } from "framer-motion";
@@ -59,12 +60,12 @@ const SAMPLE_ITEMS = [
 ];
 
 export default function ScrollIntro({ open, onComplete }) {
-  const { currentLanguage } = useLanguage();
+  const { currentLanguage, t } = useLanguage();
   const navigate = useNavigate();
   const {theme}=useDesignTheme();
   const scrollerRef = useRef(null);
   const [activeStage, setActiveStage] = useState(0);
-  const c = COPY[currentLanguage?.code] || COPY.en;
+  const c = COPY[currentLanguage.code] || introLocale(currentLanguage.code,t,false);
 
   // Native scroll listener instead of useScroll({ container }) — the latter
   // fails to track when the scroller mounts conditionally (we return null
@@ -195,14 +196,14 @@ export default function ScrollIntro({ open, onComplete }) {
               <div className="rounded-2xl bg-[#78a71b] text-[#111827] border-[3px] border-[#111827] shadow-[4px_4px_0_#111827] p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-heading font-black uppercase tracking-wider flex items-center gap-1.5">
-                    <Wallet className="h-4 w-4" /> Weekly Budget
+                    <Wallet className="h-4 w-4" /> {t('yourBudget')}
                   </span>
                   <motion.span
                     animate={{ scale: [1, 1.08, 1] }}
                     transition={{ duration: 2, repeat: Infinity }}
                     className="font-heading text-2xl font-black bg-white px-3 py-0.5 rounded-full border-2 border-[#111827]"
                   >
-                    €45 / wk
+                    €45 / {t('pbViewWeek')}
                   </motion.span>
                 </div>
                 <div className="h-3 rounded-full bg-white border-2 border-[#111827] overflow-hidden p-0.5">
@@ -225,7 +226,7 @@ export default function ScrollIntro({ open, onComplete }) {
                     >
                       <span className="font-heading font-black text-xs">{s.name}</span>
                       <span className="text-[10px] font-bold bg-white/90 px-1 rounded border border-[#111827]">
-                        {s.deal}
+                        {s.deal.startsWith('-') ? s.deal : '✓'}
                       </span>
                     </motion.div>
                   ))}
@@ -284,9 +285,9 @@ export default function ScrollIntro({ open, onComplete }) {
                   >
                     <div className="min-w-0">
                       <span className="text-[10px] font-heading font-black uppercase tracking-wider bg-[#111827] text-[#F3F8E6] px-2 py-0.5 rounded-md">
-                        {m.slot}
+                        {t(m.slot.toLowerCase())}
                       </span>
-                      <p className="font-heading font-black text-sm mt-1 truncate">{m.dish}</p>
+                      <p className="font-heading font-black text-sm mt-1 truncate">{currentLanguage.code === 'en' ? m.dish : [t('Milk & Dairy'), 'Couscous', t('Fish')][idx]}</p>
                     </div>
                     <div className="text-right shrink-0">
                       <span className="block text-xs font-heading font-black flex items-center gap-0.5 justify-end">
@@ -375,7 +376,7 @@ export default function ScrollIntro({ open, onComplete }) {
                 onClick={() => scrollToStage(3)}
                 className="w-full pt-1 flex flex-col items-center gap-1 text-xs font-heading font-extrabold text-[#111827]"
               >
-                <span>Final step ↓</span>
+                <span>{t('onboardingNext')} ↓</span>
                 <motion.div
                   animate={{ y: [0, 6, 0] }}
                   transition={{ duration: 1.4, repeat: Infinity }}
@@ -401,11 +402,11 @@ export default function ScrollIntro({ open, onComplete }) {
               </span>
 
               <h2 className="font-heading text-3xl sm:text-4xl font-black tracking-tight leading-none text-[#111827]">
-                Ready to slash your grocery bill?
+                {c.startBtn}
               </h2>
 
               <p className="text-sm font-bold text-[#111827]/85 max-w-xs mx-auto">
-                No sign-up needed to try. Build your first German supermarket meal plan in under 30 seconds.
+                {t('planSubtitle')}
               </p>
 
               <div className="space-y-3 pt-2">

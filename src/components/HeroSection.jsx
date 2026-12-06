@@ -118,13 +118,13 @@ export default function HeroSection({ onOpenIntro }) {
           {/* Interactive mini power-up pills */}
           <motion.div variants={itemVariants} className="flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-1 rounded-xl bg-[#F3F8E6] dark:bg-secondary text-[#111827] dark:text-foreground border-2 border-[#111827] dark:border-[#78a71b] px-2.5 py-1 text-xs font-heading font-extrabold shadow-[2px_2px_0_#111827]">
-              🛒 10+ Supermarkets
+              🛒 10+ {t('stores')}
             </span>
             <span className="inline-flex items-center gap-1 rounded-xl bg-[#FF8FB5] text-[#111827] border-2 border-[#111827] px-2.5 py-1 text-xs font-heading font-extrabold shadow-[2px_2px_0_#111827]">
-              🥗 8 Diet Classes
+              🥗 {t('dietPreference')}
             </span>
             <span className="inline-flex items-center gap-1 rounded-xl bg-[#7DD3FC] text-[#111827] border-2 border-[#111827] px-2.5 py-1 text-xs font-heading font-extrabold shadow-[2px_2px_0_#111827]">
-              ⚡ Instant Loot List
+              ⚡ {t('planGroceryTitle')}
             </span>
           </motion.div>
 

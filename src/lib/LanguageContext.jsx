@@ -13,6 +13,9 @@ import storeHintTranslations from "./translations_storeHints";
 import miscTranslations from "./translations_misc";
 import authTranslations from "./translations_auth";
 import calendarTranslations from "./translations_calendar";
+import { welcomeLocales } from '@/lib/welcomeLocales';
+import recipeLabels from '@/lib/translations_recipes';
+import { commonControlLocales } from '@/lib/commonControlLocales';
 
 // Deep-merge per language so Plan Builder keys don't overwrite full language objects.
 const _merged = { ...translations };
@@ -80,6 +83,23 @@ const LANGUAGES = [
   { code: "vi", label: "Tiếng Việt", flag: "🇻🇳", cc: "vn" },
 ];
 
+for (const {code} of LANGUAGES) {
+  const d = allTranslations[code], w = welcomeLocales[code];
+  Object.assign(d, { ...commonControlLocales[code], ...recipeLabels[code], ...d }, w);
+  d.done ??= d.gotIt;
+  d.onboardingStart ??= d.buildMyPlan;
+  d.browseCommunity ??= d.communityNav;
+  d.reviewYouSelected ??= d.reviewYourSelections;
+  d.heroLead ??= `${w.welcome} ${w.help}`;
+  d.heroHeadline ??= d.heroTitle1;
+  d.heroHeadline2 ??= d.heroTitle2;
+  d.startPlanning ??= d.onboardingStart;
+  d.planBuilderShortNav ??= d.planBuilderNav;
+  d.total ??= d.estimatedTotal;
+}
+
+export function localeLabel(lang, key) { return allTranslations[lang]?.[key] ?? allTranslations.en[key] ?? key; }
+
 const LanguageContext = createContext({
   language: "en",
   currentLanguage: { code: "en", label: "English", flag: "🇬🇧", cc: "gb" },
@@ -107,7 +127,7 @@ export function LanguageProvider({ children }) {
   const currentLanguage = LANGUAGES.find((l) => l.code === language) || LANGUAGES[0];
 
   const t = (key, vars) => {
-    let str = allTranslations[language]?.[key] ?? allTranslations.en[key] ?? key;
+    let str = localeLabel(language, key);
     if (vars && typeof str === "string") {
       Object.entries(vars).forEach(([k, v]) => {
         str = str.replace(new RegExp(`\\{\\{${k}\\}\\}`, "g"), v);

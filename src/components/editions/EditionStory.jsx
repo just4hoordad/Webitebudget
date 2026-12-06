@@ -1,16 +1,18 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import '@/components/editions/editionStory.css';
+import {useLanguage} from '@/lib/LanguageContext';
 
 export default function EditionStory({ stages, stageMeta, stage, playing, toggle, select, advance, headerLabel, replayLabel, ariaLabel, wide }) {
   const reduceMotion = useReducedMotion();
+  const {t}=useLanguage();
   const { badge, pill, title, caption } = stages[stage];
   const Icon = stageMeta[stage].icon;
   return (
     <section className="edition-story" data-wide={wide} aria-label={ariaLabel}>
       <header className="edition-story-header">
         {headerLabel && <span>{headerLabel}</span>}
-        <button type="button" onClick={toggle} aria-label={playing ? 'Pause animation' : 'Play animation'}>
+        <button type="button" onClick={toggle} aria-label={t(playing ? 'pauseAnimation' : 'playAnimation')}>
           {playing ? <Pause size={14} /> : <Play size={14} />} {stage + 1}/{stages.length}
         </button>
       </header>

@@ -1,3 +1,5 @@
+import { localeLabel } from '@/lib/LanguageContext';
+import { modeText } from '@/lib/translations_modes';
 export const VISUAL_COPY = {
   en: {
     heroSticker: "How BudgetBite Works",
@@ -268,5 +270,14 @@ export const VISUAL_COPY = {
 };
 
 export function getVisualCopy(langCode) {
-  return VISUAL_COPY[langCode] || VISUAL_COPY.en;
+  if (!langCode || VISUAL_COPY[langCode]) return VISUAL_COPY[langCode || 'en'];
+  const t=k=>localeLabel(langCode,k), m=modeText(langCode);
+  const stage=(short,title,caption,pill)=>({short,title,caption,pill,badge:title});
+  const budget=stage(t('yourBudget'),m.budgetCta,m.budgetDesc,'€45');
+  const list=stage(t('pbViewList'),t('yourGroceryList'),t('feature3Desc'),'€43,80 / €45');
+  const pantry=stage(t('pantryNav'),t('ownedTitle'),t('pantryDesc'),t('ingredients'));
+  const meals=stage(t('planBuilderNav'),m.freeCta,t('planGridSubtitle'),t('pbViewWeek'));
+  const recipe=stage(t('recipe'),t('planPrepTitle'),t('planPrepSubtitle'),t('recipesTitle'));
+  const heroStages=[budget,list,pantry,meals];
+  return {heroSticker:t('howItWorks'),heroReplay:t('onboardingNext'),heroAuto:t('playAnimation'),heroStages,budgetBadge:m.budgetTitle,budgetStages:[budget,list,meals,recipe],planBadge:m.freeTitle,planStages:[meals,stage(t('ingredients'),t('planGroceryTitle'),t('feature3Desc'),t('ingredients')),stage(t('stores'),t('estimatedTotal'),t('feature1Desc'),'€43,80'),recipe],stepperPrefix:'BudgetBite',stepperWords:heroStages.map(s=>s.short),stepperBack:t('back'),stepperNext:t('onboardingNext'),stepperComplete:t('done'),stepperRestart:t('howItWorks'),stepperSteps:heroStages.map(s=>({label:s.short,title:s.title,desc:s.caption,chips:[s.pill]})),stepperDoneTitle:t('yourWeeklyMealPlan'),stepperDoneDesc:t('planBuilderSubtitle'),stepperDoneChips:[list.short,meals.short,recipe.short],loaderStages:heroStages.map(s=>s.short)};
 }

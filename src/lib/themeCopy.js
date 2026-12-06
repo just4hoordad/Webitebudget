@@ -2,6 +2,8 @@
 // headers. Only Bento Arcade keeps arcade terms ("Play Modes"). Each alternative
 // design gets its own wording. Localized for the app's languages; falls back to EN.
 
+import {modeText} from '@/lib/translations_modes';
+import {localeLabel} from '@/lib/LanguageContext';
 const COPY = {
   bento: {
     en: { chooserHeading: "How do you want to plan?", modesLabel: "2 Play Modes", primaryGroup: "🎮 Play Modes", secondaryGroup: "✨ Arcade Hub", quickLoad: "💾 Quick Load", howItWorks: "▶ How it works", smartBadge: "Smart Grocery Arcade" },
@@ -28,7 +30,9 @@ const COPY = {
 export function designThemeCopy(themeKey, langCode) {
   const lang = langCode || "en";
   const block = COPY[themeKey] || COPY.bento;
-  return block[lang] || block.en;
+  if(block[lang]) return block[lang];
+  const t=k=>localeLabel(lang,k);
+  return {chooserHeading:modeText(lang).chooseHeading,modesLabel:t('planYourMeals'),primaryGroup:t('home'),secondaryGroup:t('footerResources'),quickLoad:t('savedPlans'),howItWorks:t('howItWorks'),smartBadge:themeKey==='bento'?'Bento Arcade':block.en.smartBadge};
 }
 
 // The two main action labels per theme. These MUST always stay clear about what
@@ -59,5 +63,6 @@ const ACTIONS = {
 export function designThemeActions(themeKey, langCode) {
   const lang = langCode || "en";
   const block = ACTIONS[themeKey] || ACTIONS.bento;
-  return block[lang] || block.en;
+  const m=modeText(lang);
+  return block[lang] || {action1:m.budgetCta,action2:m.freeCta,mode1Tag:'01',mode2Tag:'02'};
 }

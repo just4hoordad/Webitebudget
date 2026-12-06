@@ -3,6 +3,7 @@ import { Sparkles, SlidersHorizontal } from "lucide-react";
 
 const L = {
   en: { easy: "Easy", detailed: "Detailed" },
+  it:{easy:'Semplice',detailed:'Dettagliato'}, pt:{easy:'Simples',detailed:'Detalhado'}, pl:{easy:'Prosty',detailed:'Szczegółowy'}, nl:{easy:'Eenvoudig',detailed:'Uitgebreid'}, sv:{easy:'Enkel',detailed:'Detaljerad'}, no:{easy:'Enkel',detailed:'Detaljert'}, da:{easy:'Enkel',detailed:'Detaljeret'}, fi:{easy:'Helppo',detailed:'Yksityiskohtainen'}, cs:{easy:'Jednoduchý',detailed:'Podrobný'}, hu:{easy:'Egyszerű',detailed:'Részletes'}, ro:{easy:'Simplu',detailed:'Detaliat'}, el:{easy:'Απλή',detailed:'Αναλυτική'},
   de: { easy: "Einfach", detailed: "Detailliert" },
   fr: { easy: "Simple", detailed: "Détaillé" },
   es: { easy: "Fácil", detailed: "Detallado" },

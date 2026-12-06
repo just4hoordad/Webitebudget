@@ -19,10 +19,10 @@ const LABELS = {
 
 export default function DesignThemeSwitcher({ variant = "full", className = "" }) {
   const { theme, setTheme } = useDesignTheme();
-  const { currentLanguage } = useLanguage();
+  const { currentLanguage,t } = useLanguage();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
-  const L = LABELS[currentLanguage?.code] || LABELS.en;
+  const L = LABELS[currentLanguage.code] || {...LABELS.en,trigger:t('changeDesign'),title:t('changeDesign'),desc:''};
 
   useEffect(() => {
     if (!open) return;

@@ -44,7 +44,7 @@ export default function PlanBuilder() {
   const { t, currentLanguage } = useLanguage();
   const { guarded, isPro } = useMonetization();
   const {theme}=useDesignTheme();
-  const steps=theme==='bento'?['Loadout','Meal Deck','Loot List']:currentLanguage?.code==='de'?['Einstellungen','Mahlzeiten','Einkaufsliste']:['Preferences','Meals','Shopping list'];
+  const steps=theme==='bento' && currentLanguage.code==='en'?['Loadout','Meal Deck','Loot List']:[t('reviewYouSelected'),t('planBuilderNav'),t('planGroceryTitle')];
   const [phase, setPhase] = useState("setup");
   const [diet, setDiet] = useState(() => loadPrefs().diet || "");
   const [days, setDays] = useState(() => loadPrefs().days || 0);
@@ -512,7 +512,7 @@ PREP GUIDE: In the same response, under "prep", write a short cooking guide for 
           onClick={() => setShowIntro(true)}
           className="edition-planner-action text-[11px] font-heading font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full border-2 border-[#111827] bg-[#FFB020] text-[#111827] shadow-[2px_2px_0_#111827] hover:translate-x-[1px] hover:translate-y-[1px] transition-transform"
         >
-          ▶ How it works
+          ▶ {t('howItWorks')}
         </button>
       </div>
       <EditionPreview><PlanBuilderFlowVisual /></EditionPreview>

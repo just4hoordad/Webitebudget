@@ -100,7 +100,7 @@ export default function Layout() {
     { path: "/dashboard", label: t("dashboardNav") || "Dashboard", icon: LayoutDashboard, badgeBg: "bg-[#78a71b]" },
     { path: "/community", label: t("communityNav") || "Community", icon: Users, badgeBg: "bg-[#7DD3FC]", proOnly: true, promote: true },
     { path: "/recipes", label: t("recipesTitle") || "Recipes", icon: ChefHat, badgeBg: "bg-[#FF8FB5]" },
-    { path: "/pantry", label: "Pantry", icon: Package, badgeBg: "bg-[#FFB020]" },
+    { path: "/pantry", label: t('pantryNav'), icon: Package, badgeBg: "bg-[#FFB020]" },
     { path: "/profile", label: t("profileNav") || "Profile", icon: User, badgeBg: "bg-[#C084FC]" },
     { path: "/about", label: t("aboutNav"), icon: Info, badgeBg: "bg-[#F3F8E6]" },
     { path: "/contact", label: t("contactNav"), icon: Mail, badgeBg: "bg-[#F3F8E6]" },
