@@ -58,6 +58,11 @@ a.bba-t,.bba-btn{cursor:pointer;text-decoration:none;color:inherit}
 .bba-point-arrow{position:absolute;bottom:20%;right:6px;z-index:2}
 @media(max-width:480px){.bba-point-hand-l{bottom:22%}.bba-point-arrow{right:4px}.bba-pointer-icon{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.bba-hero-pointers{display:none}}
+.bba-btn-pointer{position:relative;display:flex;justify-content:center;align-items:center;margin-bottom:-6px;z-index:3;pointer-events:none}
+.bba-tap-bubble{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 8px;font-family:var(--font-heading);font-weight:900;font-size:13px;letter-spacing:-.01em;color:#111827;background:#fff;border:2.5px solid #111827;border-radius:14px 14px 14px 4px;box-shadow:2px 2px 0 #111827;transform:rotate(-3deg)}
+.bba-tap-arrow{width:18px;height:18px;color:#FF3E7F;flex:none;animation:bbaTapBob 1s ease-in-out infinite}
+@keyframes bbaTapBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.bba-btn-pointer{display:none}}
 .bba-f{display:flex;flex-direction:column;gap:12px;align-items:flex-start;height:100%}
 .bba-ic{flex:none;width:48px;height:48px;border:3px solid #111827;border-radius:16px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:3px 3px 0 #111827}
 .bba-ic svg{width:24px;height:24px}

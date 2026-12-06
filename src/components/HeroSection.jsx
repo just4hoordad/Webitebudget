@@ -169,6 +169,20 @@ export default function HeroSection({ onOpenIntro }) {
             </span>
           </motion.div>
 
+          {/* Pointer directly above the Start planning button */}
+          <motion.div
+            className="bba-btn-pointer"
+            aria-hidden="true"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: [0, 1, 1, 0], y: [-6, 2, 2, -6] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+          >
+            <span className="bba-tap-bubble">
+              <MoveDownRight className="bba-tap-arrow" />
+              {t("tapHere") || "Tap here"}
+            </span>
+          </motion.div>
+
           {/* CTA Buttons */}
           <motion.div variants={itemVariants} className="bba-acts sm:flex-row">
             <Link to="/budget" className="bba-btn bba-b1 flex-1 px-5">
