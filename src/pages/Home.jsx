@@ -7,8 +7,6 @@ import PlanModeChooser from "@/components/PlanModeChooser";
 import HeroSection from "@/components/HeroSection";
 import ScrollIntro from "@/components/ScrollIntro";
 import { useLanguage } from "@/lib/LanguageContext";
-import GuidedHome from '@/components/home/GuidedHome';
-import { useIsMobile } from '@/hooks/use-mobile';
 
 const INTRO_STORAGE_KEY = "bb_scroll_intro_seen_v1";
 
@@ -62,7 +60,6 @@ export default function Home() {
   const { t } = useLanguage();
   const { theme } = useDesignTheme();
   const {pathname}=useLocation();
-  const isMobile = useIsMobile();
   const [showIntro, setShowIntro] = useState(() => {
     try {
       return !localStorage.getItem(INTRO_STORAGE_KEY);
@@ -83,9 +80,7 @@ export default function Home() {
   return (
     <>
       <style>{BENTO_ARCADE_CSS}</style>
-      <ScrollIntro open={pathname === '/' && (showIntro === 'manual' || (showIntro && !isMobile))} onComplete={handleCompleteIntro} />
-      <GuidedHome theme={theme} onIntro={() => setShowIntro('manual')} />
-      <div className="hidden md:block">
+      <ScrollIntro open={showIntro && pathname === '/'} onComplete={handleCompleteIntro} />
       {theme !== 'bento' ? <EditionHome theme={theme} onIntro={() => setShowIntro(true)} /> : <div className="bba-pg -mx-2 sm:mx-0">
         <HeroSection onOpenIntro={() => setShowIntro(true)} />
 
@@ -167,7 +162,6 @@ export default function Home() {
 
         <PlanModeChooser />
       </div>}
-      </div>
     </>
   );
 }

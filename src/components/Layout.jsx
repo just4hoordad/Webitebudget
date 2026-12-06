@@ -261,9 +261,9 @@ export default function Layout() {
           className="md:hidden sticky top-0 z-50 bg-[#F3F8E6]/95 dark:bg-background/95 backdrop-blur-md border-b-[3px] border-[#111827]"
           style={{ paddingTop: "env(safe-area-inset-top)" }}
         >
-          <div className={`h-14 flex items-center justify-between ${isRoot ? 'px-2 gap-1' : 'px-4'}`}>
+          <div className="px-4 h-14 flex items-center justify-between">
             {isRoot ? (
-              <Link to="/" className="flex items-center gap-1.5 select-none">
+              <Link to="/" className="flex items-center gap-2.5 select-none">
                 <LogoMark className="h-8 w-8" />
                 <span className="font-heading font-black text-lg tracking-tight text-foreground">
                   Budget<span className="bg-[#FF3E7F] text-white px-1.5 py-0.5 rounded-md border-2 border-[#111827] ml-0.5">Bite</span>
@@ -298,7 +298,7 @@ export default function Layout() {
         </header>
 
         {/* Main content */}
-        <main className={`flex-1 max-w-5xl w-full mx-auto px-4 py-6 pb-36 md:px-8 md:pb-8${isRoot ? ' guided-home-main' : ''}`}>
+        <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-6 pb-36 md:px-8 md:pb-8">
           {designTheme !== 'bento' && !isRoot && <EditionDirectory theme={designTheme} path={location.pathname}/>}
           {/* Always-mounted tab pages — hidden via CSS to preserve state */}
           <div style={{ display: location.pathname === "/" ? "block" : "none" }}>
