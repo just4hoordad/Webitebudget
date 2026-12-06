@@ -1,0 +1,49 @@
+.guided-home { display: none; }
+@media (max-width: 767px) {
+  .guided-home { display: block; width: 100%; min-height: 683px; background: #F7F0E6; color: #203A35; font-family: "Helvetica Neue", Arial, sans-serif; box-sizing: border-box; border: 1px solid #d9cdb8; overflow: hidden; }
+  .guided-home * { box-sizing: border-box; }
+  [data-route="home"] main.guided-home-main { padding-inline: 0; padding-top: 0; }
+  .guided-home-main > footer { margin-inline: 16px; }
+  .guide-hero { position: relative; height: 683px; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 24px; overflow: hidden; }
+  .guide-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .guide-scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(32,58,53,.15) 0%, rgba(32,58,53,.55) 45%, rgba(24,44,40,.94) 100%); }
+  .guide-hin { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 14px; }
+  .guide-route { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .guide-dot { width: 30px; height: 30px; border-radius: 50%; background: #E8916A; color: #203A35; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; opacity: 0; animation: guide-rise .7s ease-out forwards; }
+  .guide-dot:nth-child(1) { animation-delay: .2s; }
+  .guide-dot:nth-child(3) { animation-delay: .8s; }
+  .guide-dot:nth-child(5) { animation-delay: 1.4s; }
+  .guide-line { flex: 1; height: 2px; background: #E2C786; transform-origin: left; transform: scaleX(0); animation: guide-grow .6s ease-out forwards; }
+  .guide-line:nth-child(2) { animation-delay: .5s; }
+  .guide-line:nth-child(4) { animation-delay: 1.1s; }
+  .guide-lab { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #E2C786; }
+  .guided-home h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 42px; line-height: 1.05; font-weight: 400; letter-spacing: -.02em; color: #F7F0E6; opacity: 0; animation: guide-rise .8s ease-out .5s forwards; }
+  .guided-home h1 em { color: #E8916A; font-style: italic; }
+  .guide-lead { margin: 0; font-size: 15px; line-height: 1.55; color: #F7F0E6; opacity: 0; animation: guide-rise .8s ease-out .9s forwards; }
+  .guide-sec { padding: 44px 24px 8px; display: flex; flex-direction: column; gap: 18px; }
+  .guide-stage { display: flex; flex-direction: column; gap: 12px; }
+  .guide-stage img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 18px; border: 1px solid #203A35; }
+  .guide-num { font-family: Georgia, serif; font-size: 44px; line-height: 1; color: #E8916A; }
+  .guided-home h3 { margin: 0; font-family: Georgia, serif; font-size: 26px; line-height: 1.15; font-weight: 400; letter-spacing: -.01em; }
+  .guided-home p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .guide-panel { margin: 36px 24px 0; background: #203A35; color: #F7F0E6; border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 14px 30px rgba(32,58,53,.25); }
+  .guide-panel .guide-lab { color: #E2C786; }
+  .guided-home .guide-btn { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 20px; border-radius: 999px; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none; transition: background-color .2s, box-shadow .2s, color .2s; }
+  .guided-home .guide-b1 { background: #E8916A; color: #203A35; }
+  .guided-home .guide-b1:hover, .guided-home .guide-b1:focus-visible { background: #f0a583; box-shadow: 0 0 0 3px #E2C786; }
+  .guided-home .guide-b2 { background: transparent; color: #F7F0E6; border: 1.5px solid #E2C786; }
+  .guided-home .guide-b2:hover, .guided-home .guide-b2:focus-visible { background: #2d4c46; box-shadow: 0 0 0 3px #E2C786; }
+  .guided-home .guide-btn:focus-visible { outline: none; }
+  .guided-home .guide-btn:active { box-shadow: none; opacity: .9; }
+  .guide-btn svg { width: 18px; height: 18px; flex: none; }
+  .guide-strip { margin: 36px 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+  .guide-chip { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #E2C786; color: #203A35; border-radius: 16px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .guide-chip:nth-child(2) { background: #E8916A; }
+  .guide-chip:nth-child(3) { background: #fff; border: 1px solid #203A35; }
+  .guide-chip svg { width: 20px; height: 20px; flex: none; }
+  .guide-links { margin: 0 24px 32px; display: grid; gap: 10px; }
+  .guide-links .guide-btn { border: 1px solid #203A35; box-shadow: none; transform: none; }
+  .guide-links summary { cursor: pointer; }
+}
+@keyframes guide-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes guide-grow { to { transform: scaleX(1); } }
