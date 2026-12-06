@@ -87,7 +87,7 @@ export default function GeneratingLoader({ type = "grocery", stores }) {
   const subtitle = isPlan ? t("gen_sub_plan") : t("gen_sub_grocery");
 
   return (
-    <div className="bba-t bg-card text-card-foreground p-0 overflow-hidden">
+    <div className="edition-generation bba-t bg-card text-card-foreground p-0 overflow-hidden">
       {/* Header */}
       <div
         className={`${

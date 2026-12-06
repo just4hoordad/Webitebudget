@@ -79,7 +79,7 @@ export default function PlanReview() {
   };
 
   return (
-    <div className="max-w-xl mx-auto space-y-5">
+    <div data-screen="review" className="max-w-xl mx-auto space-y-5">
       <button
         type="button"
         onClick={() => navigate("/budget")}

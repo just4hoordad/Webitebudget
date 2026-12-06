@@ -13,6 +13,12 @@ import { useMonetization } from "@/lib/MonetizationContext";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import Footer from "@/components/Footer";
+import EditionNav from '@/components/editions/EditionNav';
+import EditionDirectory from '@/components/editions/EditionDirectory';
+import '@/components/editions/editions.css';
+import '@/components/editions/pages.css';
+import '@/components/editions/stations.css';
+import '@/components/editions/groceries.css';
 import HomePage from "../pages/Home";
 import BudgetPlannerPage from "@/pages/BudgetPlanner";
 import { modeText } from "@/lib/translations_modes";
@@ -103,7 +109,8 @@ export default function Layout() {
   const navLinkBase = "relative flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-heading font-extrabold transition-all select-none";
 
   return (
-    <div className="min-h-screen bg-background flex">
+    <div className={designTheme === 'bento' ? 'min-h-screen bg-background flex' : 'edition-shell'} data-route={location.pathname.slice(1) || 'home'}>
+      {designTheme !== 'bento' && <EditionNav theme={designTheme} items={navItems} onMenu={() => setMoreOpen(true)} />}
       {/* Sidebar — desktop only */}
       <aside className="hidden md:flex flex-col w-64 bg-sidebar border-r-[3px] border-[#111827] dark:border-[#78a71b] sticky top-0 h-screen shrink-0 z-50">
         {/* Logo */}
@@ -291,6 +298,7 @@ export default function Layout() {
 
         {/* Main content */}
         <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-6 pb-36 md:px-8 md:pb-8">
+          {designTheme !== 'bento' && !isRoot && <EditionDirectory theme={designTheme} path={location.pathname}/>}
           {/* Always-mounted tab pages — hidden via CSS to preserve state */}
           <div style={{ display: location.pathname === "/" ? "block" : "none" }}>
             <HomePage />
@@ -372,17 +380,18 @@ export default function Layout() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setMoreOpen(false)}
-                className="md:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
+                className="edition-menu-overlay md:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
               />
               <motion.div
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
                 exit={{ y: "100%" }}
                 transition={{ type: "spring", damping: 30, stiffness: 320 }}
-                className="md:hidden fixed bottom-0 left-0 right-0 z-50 rounded-t-3xl bg-card border-t-[3px] border-[#111827] dark:border-[#78a71b] p-5 shadow-[0_-6px_0_#111827]"
+                className="edition-menu md:hidden fixed bottom-0 left-0 right-0 z-50 rounded-t-3xl bg-card border-t-[3px] border-[#111827] dark:border-[#78a71b] p-5 shadow-[0_-6px_0_#111827]"
                 style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 24px)" }}
               >
                 <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-[#111827]/25 dark:bg-foreground/30" />
+                {designTheme !== 'bento' && <div className="flex items-center justify-between mb-4"><ThemeToggle/><LanguageSwitcher/><button type="button" className="bba-chip px-3 py-2" onClick={() => setMoreOpen(false)}>{t('close') || 'Close'}</button></div>}
                 {!isAuthenticated ? (
                   <button
                     onClick={() => { setMoreOpen(false); navigateToLogin(); }}

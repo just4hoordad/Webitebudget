@@ -282,7 +282,7 @@ export default function PlanGroceryResult({
   const boughtPct = activeItemsList.length > 0 ? Math.round((boughtCount / activeItemsList.length) * 100) : 0;
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div data-screen="result" className="max-w-3xl mx-auto space-y-5">
       {!readOnly && (
         <button
           type="button"

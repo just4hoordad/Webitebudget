@@ -77,7 +77,7 @@ export default function Profile() {
 
   if (!isAuthenticated) {
     return (
-      <div className="max-w-md mx-auto py-8">
+      <div data-screen="entry" className="max-w-md mx-auto py-8">
         <div className="bba-t bg-card text-center space-y-4 py-8 px-6">
           <div className="h-14 w-14 rounded-2xl bg-[#C084FC] border-[2.5px] border-[#111827] shadow-[3px_3px_0_#111827] flex items-center justify-center mx-auto text-[#111827]">
             <User className="h-7 w-7" />
@@ -98,7 +98,7 @@ export default function Profile() {
   }
 
   return (
-    <div className="max-w-xl mx-auto space-y-5">
+    <div data-screen="profile" className="max-w-xl mx-auto space-y-5">
       <div className="bba-t bg-[#C084FC] text-[#111827] space-y-1.5">
         <span className="bba-sticker">
           <User className="h-3.5 w-3.5" />

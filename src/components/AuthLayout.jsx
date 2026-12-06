@@ -4,7 +4,7 @@ import { ShoppingCart } from "lucide-react";
 
 export default function AuthLayout({ icon: Icon, title, subtitle, footer, children }) {
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 py-10 overflow-hidden bg-background">
+    <div className="edition-auth relative min-h-screen flex items-center justify-center px-4 py-10 overflow-hidden bg-background">
       {/* Soft decorative background */}
       <div
         aria-hidden="true"

@@ -1,4 +1,6 @@
 import { useRef, useState, useEffect } from "react";
+import EditionIntro from '@/components/editions/EditionIntro';
+import { useDesignTheme } from '@/lib/DesignThemeContext';
 import { useNavigate } from "react-router-dom";
 import { motion, useMotionValue, useTransform, useSpring, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -59,6 +61,7 @@ const SAMPLE_ITEMS = [
 export default function ScrollIntro({ open, onComplete }) {
   const { currentLanguage } = useLanguage();
   const navigate = useNavigate();
+  const {theme}=useDesignTheme();
   const scrollerRef = useRef(null);
   const [activeStage, setActiveStage] = useState(0);
   const c = COPY[currentLanguage?.code] || COPY.en;
@@ -111,6 +114,7 @@ export default function ScrollIntro({ open, onComplete }) {
   };
 
   if (!open) return null;
+  if(theme!=='bento')return <EditionIntro theme={theme} copy={c} onComplete={onComplete} onStart={()=>{onComplete();navigate('/budget')}}/>;
 
   return (
     <AnimatePresence>

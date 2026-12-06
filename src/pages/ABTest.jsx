@@ -213,7 +213,7 @@ export default function ABTest() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto py-6 px-4 space-y-5">
+    <div data-screen="benchmark" className="max-w-2xl mx-auto py-6 px-4 space-y-5">
       <div className="flex items-center gap-3">
         <div className="bg-primary/10 rounded-xl p-2.5">
           <FlaskConical className="h-5 w-5 text-primary" />

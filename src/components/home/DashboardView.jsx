@@ -66,7 +66,7 @@ export default function DashboardView() {
   const xpProgress = Math.min(100, Math.round((stats.count / rank.nextAt) * 100));
 
   return (
-    <div className="flex flex-col gap-4 text-[#111827]">
+    <div data-screen="dashboard" className="flex flex-col gap-4 text-[#111827]">
       {/* Player Header Bento Tile */}
       <header className="bba-t bg-card text-card-foreground flex flex-col gap-4 relative overflow-hidden">
         <div className="flex flex-wrap items-start justify-between gap-3">

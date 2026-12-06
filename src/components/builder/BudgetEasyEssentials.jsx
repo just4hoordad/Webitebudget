@@ -1,4 +1,5 @@
 import { useLanguage } from "@/lib/LanguageContext";
+import EditionStations from '@/components/editions/EditionStations';
 import BudgetInput from "@/components/BudgetInput";
 import DurationInput from "@/components/DurationInput";
 import { Slider } from "@/components/ui/slider";
@@ -102,7 +103,7 @@ export default function BudgetEasyEssentials({
 
   return (
     <div className="space-y-5">
-      <div className="bba-t bg-card p-5 sm:p-6 space-y-6">
+      <EditionStations labels={[t('monthlyBudget'),t('preferredStores'),t('durationDays'),t('numberOfPeople')]} className="bba-t bg-card p-5 sm:p-6 space-y-6">
         {/* Budget */}
         <div className="space-y-3">
           <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
@@ -212,7 +213,7 @@ export default function BudgetEasyEssentials({
             ))}
           </div>
         </div>
-      </div>
+      </EditionStations>
 
       {budget[0] > 0 && selectedStores.length === 0 && (
         <p className="text-xs text-destructive text-center font-heading font-bold -mt-2">⚠️ {pickHint}</p>

@@ -96,7 +96,7 @@ export default function PlanGrid({ days, plan, setSlot, addDish, updateDish, rem
   ];
 
   return (
-    <div ref={formRef} className="space-y-4">
+    <div data-screen="meal-grid" ref={formRef} className="space-y-4">
       {/* Bento Meal Deck Header + Combo Meter */}
       <div className="bba-t bg-[#FFB020] text-[#111827] space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-2">

@@ -1,4 +1,7 @@
 import { useState } from "react";
+import {useLocation} from 'react-router-dom';
+import { useDesignTheme } from '@/lib/DesignThemeContext';
+import EditionHome from '@/components/editions/EditionHome';
 import { motion } from "framer-motion";
 import PlanModeChooser from "@/components/PlanModeChooser";
 import HeroSection from "@/components/HeroSection";
@@ -55,6 +58,8 @@ a.bba-t,.bba-btn{cursor:pointer;text-decoration:none;color:inherit}
 
 export default function Home() {
   const { t } = useLanguage();
+  const { theme } = useDesignTheme();
+  const {pathname}=useLocation();
   const [showIntro, setShowIntro] = useState(() => {
     try {
       return !localStorage.getItem(INTRO_STORAGE_KEY);
@@ -75,8 +80,8 @@ export default function Home() {
   return (
     <>
       <style>{BENTO_ARCADE_CSS}</style>
-      <ScrollIntro open={showIntro} onComplete={handleCompleteIntro} />
-      <div className="bba-pg -mx-2 sm:mx-0">
+      <ScrollIntro open={showIntro && pathname === '/'} onComplete={handleCompleteIntro} />
+      {theme !== 'bento' ? <EditionHome theme={theme} onIntro={() => setShowIntro(true)} /> : <div className="bba-pg -mx-2 sm:mx-0">
         <HeroSection onOpenIntro={() => setShowIntro(true)} />
 
         {/* 3-Column Bento Feature Power-Ups */}
@@ -156,7 +161,7 @@ export default function Home() {
         </div>
 
         <PlanModeChooser />
-      </div>
+      </div>}
     </>
   );
 }

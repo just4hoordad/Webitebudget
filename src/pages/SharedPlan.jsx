@@ -115,7 +115,7 @@ export default function SharedPlan() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="edition-share min-h-screen bg-background">
       <div className="max-w-3xl mx-auto p-4 sm:p-6">
         <PlanGroceryResult
           grocery={plan.groceryList}

@@ -1,5 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
+import EditionIntro from '@/components/editions/EditionIntro';
+import { useDesignTheme } from '@/lib/DesignThemeContext';
 import { useLanguage } from "@/lib/LanguageContext";
 import { Utensils, CalendarDays, ShoppingBasket, ChefHat, Clock, ChevronDown, X, Sparkles, CheckCircle2, Flame, ArrowRight } from "lucide-react";
 
@@ -79,6 +81,7 @@ const GRID_DAYS = [
 
 export default function PlanBuilderIntro({ open, onComplete }) {
   const { currentLanguage } = useLanguage();
+  const {theme}=useDesignTheme();
   const scrollerRef = useRef(null);
   const [activeStage, setActiveStage] = useState(0);
   const c = COPY[currentLanguage?.code] || COPY.en;
@@ -128,6 +131,7 @@ export default function PlanBuilderIntro({ open, onComplete }) {
   };
 
   if (!open) return null;
+  if(theme!=='bento')return <EditionIntro theme={theme} copy={c} onComplete={onComplete} onStart={onComplete}/>;
 
   const ScrollCue = ({ onClick, label }) => (
     <button type="button" onClick={onClick} className="w-full pt-2 flex flex-col items-center gap-1 text-xs font-heading font-extrabold opacity-80 hover:opacity-100">

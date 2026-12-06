@@ -1,4 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
+import EditionCollection from '@/components/editions/EditionCollection';
+import EditionFilters from '@/components/editions/EditionFilters';
 import { useLanguage } from "@/lib/LanguageContext";
 import { base44 } from "@/api/base44Client";
 import { toast } from "sonner";
@@ -116,7 +118,7 @@ export default function Recipes() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div data-screen="recipes" className="max-w-3xl mx-auto space-y-5">
       {/* Header */}
       <div className="bba-t bg-[#78a71b] text-[#111827] flex items-start justify-between gap-3">
         <div>
@@ -135,7 +137,7 @@ export default function Recipes() {
       </div>
 
       {/* Search + Filters */}
-      <div className="space-y-3">
+      <EditionFilters className="space-y-3">
         <div className="relative">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
@@ -169,7 +171,7 @@ export default function Recipes() {
             {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{L(o.labelKey)}</option>)}
           </select>
         </div>
-      </div>
+      </EditionFilters>
 
       {/* Recipe list */}
       {loading ? (
@@ -191,7 +193,7 @@ export default function Recipes() {
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <EditionCollection labels={recipes.map(r=>r.title || L('untitledRecipe'))} heading={L('recipesTitle')} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {recipes.map(recipe => (
             <RecipeCard
               key={recipe.id}
@@ -203,7 +205,7 @@ export default function Recipes() {
               L={L}
             />
           ))}
-        </div>
+        </EditionCollection>
       )}
 
       {/* Editor modal */}

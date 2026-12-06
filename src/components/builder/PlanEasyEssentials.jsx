@@ -1,4 +1,5 @@
 import { useLanguage } from "@/lib/LanguageContext";
+import EditionStations from '@/components/editions/EditionStations';
 import DurationInput from "@/components/DurationInput";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, SlidersHorizontal, Leaf, Beef, Fish, Wheat, Scale, Microwave, Store } from "lucide-react";
@@ -96,7 +97,7 @@ export default function PlanEasyEssentials({ diet, setDiet, days, setDays, peopl
 
   return (
     <div className="space-y-5">
-      <div className="bba-t bg-card p-5 sm:p-6 space-y-6">
+      <EditionStations labels={[t('dietPreference'),t('preferredStores'),t('numberOfPeople'),t('durationDays')]} className="bba-t bg-card p-5 sm:p-6 space-y-6">
         <div className="space-y-3">
           <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#78a71b] text-[#111827] border-2 border-[#111827] text-xs">1</span>
@@ -206,7 +207,7 @@ export default function PlanEasyEssentials({ diet, setDiet, days, setDays, peopl
             <DurationInput value={Number(days) || 1} onChange={setDays} max={maxDays} />
           </div>
         </div>
-      </div>
+      </EditionStations>
 
       {stores.length === 0 && (
         <p className="text-xs text-destructive text-center font-heading font-bold -mt-2">⚠️ {pickHint}</p>

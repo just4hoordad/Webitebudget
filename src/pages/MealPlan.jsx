@@ -885,7 +885,7 @@ Return only the days that have meals to regenerate.`;
 
   return (
     <PullToRefresh onRefresh={() => generateGroceries(0, true)}>
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div data-screen="groceries" className="max-w-3xl mx-auto space-y-5">
       {/* Bento Arcade Hero Header */}
       <div className="bba-t bg-[#78a71b] text-[#111827] space-y-3">
         <div className="flex items-start justify-between gap-3">

@@ -7,7 +7,7 @@ export default function CommunityProLock({ plans, onUpgrade }) {
   const preview = plans.slice(0, 4);
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div data-screen="community-preview" className="max-w-3xl mx-auto space-y-5">
       {/* Darkened Arcade Stage Header */}
       <div className="bba-t bba-locked-arcade border-[#111827] dark:border-[#FFB020] space-y-2">
         <div className="flex items-center justify-between gap-2 flex-wrap">

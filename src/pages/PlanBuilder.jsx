@@ -21,6 +21,8 @@ import { groceryDaysForUser, isGroceryCapped } from "@/lib/freeTier";
 import FreeGroceryCapNotice from "@/components/FreeGroceryCapNotice";
 import PlanBuilderIntro from "@/components/PlanBuilderIntro";
 import PlanBuilderFlowVisual from "@/components/visuals/PlanBuilderFlowVisual";
+import EditionPreview from '@/components/editions/EditionPreview';
+import { useDesignTheme } from '@/lib/DesignThemeContext';
 import { ArrowLeft, Share2 } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import LastResultButton from "@/components/LastResultButton";
@@ -41,6 +43,8 @@ function loadRecent() {
 export default function PlanBuilder() {
   const { t, currentLanguage } = useLanguage();
   const { guarded, isPro } = useMonetization();
+  const {theme}=useDesignTheme();
+  const steps=theme==='bento'?['Loadout','Meal Deck','Loot List']:currentLanguage?.code==='de'?['Einstellungen','Mahlzeiten','Einkaufsliste']:['Preferences','Meals','Shopping list'];
   const [phase, setPhase] = useState("setup");
   const [diet, setDiet] = useState(() => loadPrefs().diet || "");
   const [days, setDays] = useState(() => loadPrefs().days || 0);
@@ -398,9 +402,9 @@ PREP GUIDE: In the same response, under "prep", write a short cooking guide for 
   }, [location.pathname, location.search]);
 
   const questStages = [
-    { id: "setup", num: "01", label: "Loadout", done: phase !== "setup", active: phase === "setup", bg: "bg-[#78a71b]" },
-    { id: "grid", num: "02", label: "Meal Deck", done: phase === "confirm" || phase === "result", active: phase === "grid", bg: "bg-[#FFB020]" },
-    { id: "confirm", num: "03", label: "Loot List", done: phase === "result", active: phase === "confirm", bg: "bg-[#FF3E7F] text-white" },
+    { id: "setup", num: "01", label: steps[0], done: phase !== "setup", active: phase === "setup", bg: "bg-[#78a71b]" },
+    { id: "grid", num: "02", label: steps[1], done: phase === "confirm" || phase === "result", active: phase === "grid", bg: "bg-[#FFB020]" },
+    { id: "confirm", num: "03", label: steps[2], done: phase === "result", active: phase === "confirm", bg: "bg-[#FF3E7F] text-white" },
   ];
 
   const QuestBar = () => (
@@ -497,7 +501,7 @@ PREP GUIDE: In the same response, under "prep", write a short cooking guide for 
 
   return (
     <div className="space-y-4">
-      <PlanBuilderIntro open={showIntro} onComplete={handleCompleteIntro} />
+      <PlanBuilderIntro open={showIntro && location.pathname==='/plan-builder'} onComplete={handleCompleteIntro} />
       <QuestBar />
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <CreditBar variant="onLight" />
@@ -509,7 +513,7 @@ PREP GUIDE: In the same response, under "prep", write a short cooking guide for 
           ▶ How it works
         </button>
       </div>
-      <PlanBuilderFlowVisual />
+      <EditionPreview><PlanBuilderFlowVisual /></EditionPreview>
       <LastResultButton kind="plan" className="w-full" />
       <PlanSetup diet={diet} setDiet={setDiet} days={days} setDays={setDays} people={people} setPeople={setPeople} stores={stores} toggleStore={toggleStore} macros={macros} setMacros={setMacros} macrosSet={macrosSet} enabled={enabled} toggleSetting={toggleSetting} onBuild={startPlan} loading={false} postalCode={postalCode} setPostalCode={setPostalCode} selectedStoreLocations={selectedStoreLocations} onChangeStoreLocations={setSelectedStoreLocations} cityCoords={cityCoords} onCityCoordsUsed={() => setCityCoords(null)} easyMode={easyMode} onEasyModeChange={handleEasyChange} />
     </div>

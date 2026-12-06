@@ -16,7 +16,7 @@ export default function GroceryItemRow({ item, categoryName, stores, onSwap, onR
 
   return (
     <div
-      className={`flex items-start px-4 sm:px-5 py-3.5 gap-3 transition-colors ${
+      className={`edition-item flex items-start px-4 sm:px-5 py-3.5 gap-3 transition-colors ${
         bought ? "bg-[#F3F8E6]/60 dark:bg-secondary/40" : "hover:bg-[#F3F8E6]/50 dark:hover:bg-secondary/30"
       }`}
     >
