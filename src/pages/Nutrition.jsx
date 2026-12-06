@@ -314,7 +314,7 @@ Return daily_totals (calories, protein_g, fat_g, carbs_g), macro_calorie_pct (pr
   })) || [];
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5 pb-10">
+    <div data-screen="nutrition" className="max-w-3xl mx-auto space-y-5 pb-10">
       {/* Back link */}
       <div>
         <Link

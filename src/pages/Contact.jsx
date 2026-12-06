@@ -39,7 +39,7 @@ export default function Contact() {
   const inputClass = "w-full border-2 border-[#111827] dark:border-[#78a71b] rounded-xl px-4 py-2.5 text-sm font-semibold bg-card shadow-[2px_2px_0_#111827] transition-colors focus:outline-none focus:ring-2 focus:ring-[#78a71b]";
 
   return (
-    <div className="max-w-xl mx-auto space-y-5 py-2">
+    <div data-screen="contact" className="max-w-xl mx-auto space-y-5 py-2">
       <div className="bba-t bg-[#FF8FB5] text-[#111827] space-y-2">
         <span className="bba-sticker">
           {p.contactSubtitle?.split(",")[0] || "Contact"}

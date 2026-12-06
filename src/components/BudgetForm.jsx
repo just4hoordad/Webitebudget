@@ -304,7 +304,7 @@ export default function BudgetForm() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Left column - Plan Your Meals */}
         <div className="space-y-3">
-          <h3 className="font-heading font-black text-lg text-foreground px-1">{t("planYourMeals")}</h3>
+          <h3 id="plan-meals" className="font-heading font-black text-lg text-foreground px-1">{t("planYourMeals")}</h3>
           <Accordion type="single" collapsible value={openSection} onValueChange={selectSection} className="space-y-3">
         {/* ── Basics ── */}
         <AccordionItem id="step-basics" value="basics" className="scroll-mt-24 bba-t px-5 py-0 bg-card">
@@ -320,9 +320,16 @@ export default function BudgetForm() {
           </div>
           <AccordionContent>
             <div className={`space-y-6 pt-1 ${dimCls("basics")}`}>
-              {/* Budget Slider */}
+              {/* Budget + Duration — combined box */}
               <div className="rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4 space-y-4">
-                <BudgetInput value={budget[0]} onChange={withStepInput("basics", (value) => setBudget([value]))} label={t("monthlyBudget")} />
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <label className="budget-input-label text-sm font-medium text-foreground">{t("budgetLabel")}</label>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <BudgetInput value={budget[0]} onChange={withStepInput("basics", (value) => setBudget([value]))} compact />
+                    <span className="text-xl font-black text-muted-foreground shrink-0">/</span>
+                    <DurationInput value={Number(days) || 1} onChange={setDays} max={maxDays} compact />
+                  </div>
+                </div>
                 <Slider
                   value={[budget[0]]}
                   onValueChange={withStepInput("basics", setBudget)}
@@ -336,15 +343,11 @@ export default function BudgetForm() {
                   <span>{t("avgStudent")}</span>
                   <span>€2400</span>
                 </div>
+                <DurationInput value={Number(days) || 1} onChange={setDays} max={maxDays} bodyOnly />
               </div>
 
               {/* Spending mode */}
               <SpendModeSelector value={spendMode} onChange={setSpendMode} />
-
-              {/* Duration */}
-              <div className="rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4">
-                <DurationInput value={Number(days) || 1} onChange={setDays} label={t("durationDays") || "Duration"} max={maxDays} />
-              </div>
 
               {/* People */}
               <div className="space-y-2.5">

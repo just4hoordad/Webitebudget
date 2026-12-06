@@ -79,7 +79,7 @@ export default function PlanReview() {
   };
 
   return (
-    <div className="max-w-xl mx-auto space-y-5">
+    <div data-screen="review" className="max-w-xl mx-auto space-y-5">
       <button
         type="button"
         onClick={() => navigate("/budget")}
@@ -99,7 +99,7 @@ export default function PlanReview() {
       </div>
 
       {/* Headline params — 2x2 grid */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="edition-review-facts grid grid-cols-2 gap-3">
         {headline.map((c, i) => {
           const Icon = c.icon;
           return (
@@ -117,7 +117,7 @@ export default function PlanReview() {
       </div>
 
       {/* Everything you selected */}
-      <div className="bba-t bg-card text-card-foreground overflow-hidden p-0">
+      <div className="edition-review-selections bba-t bg-card text-card-foreground overflow-hidden p-0">
         <div className="bg-[#FFB020] border-b-[3px] border-[#111827] px-4 py-3">
           <h3 className="font-heading font-black text-xs uppercase tracking-wider text-[#111827]">
             {t("reviewYourSelections") || "Your selections"}
@@ -150,7 +150,8 @@ export default function PlanReview() {
           <button
             type="button"
             onClick={() => setPlanStyle("repeat")}
-            className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl border-[2.5px] text-left transition-all ${
+            aria-pressed={planStyle === 'repeat'}
+            className={`edition-review-style w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl border-[2.5px] text-left transition-all ${
               planStyle === "repeat"
                 ? "border-[#111827] bg-[#78a71b] text-[#111827] shadow-[3px_3px_0_#111827]"
                 : "border-[#111827] dark:border-[#78a71b] bg-background text-foreground hover:bg-[#F3F8E6] hover:text-[#111827]"
@@ -173,7 +174,8 @@ export default function PlanReview() {
           <button
             type="button"
             onClick={() => setPlanStyle("unique")}
-            className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl border-[2.5px] text-left transition-all ${
+            aria-pressed={planStyle === 'unique'}
+            className={`edition-review-style w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl border-[2.5px] text-left transition-all ${
               planStyle === "unique"
                 ? "border-[#111827] bg-[#FFB020] text-[#111827] shadow-[3px_3px_0_#111827]"
                 : "border-[#111827] dark:border-[#78a71b] bg-background text-foreground hover:bg-[#F3F8E6] hover:text-[#111827]"
@@ -195,7 +197,7 @@ export default function PlanReview() {
         </div>
       </div>
 
-      <div className="sticky bottom-[calc(env(safe-area-inset-bottom)+80px)] z-30 -mx-1 px-1 pt-3 pb-2 bg-gradient-to-t from-background via-background/95 to-background/0">
+      <div className="edition-review-submit sticky bottom-[calc(env(safe-area-inset-bottom)+80px)] z-30 -mx-1 px-1 pt-3 pb-2 bg-gradient-to-t from-background via-background/95 to-background/0">
         <Button
           onClick={confirm}
           variant="destructive"

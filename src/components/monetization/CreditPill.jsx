@@ -14,11 +14,11 @@ export default function CreditPill({ credits, isPro }) {
   const label = isPro ? (tier === "pro_plus" ? "PRO+ LEFT" : "PRO LEFT") : "FREE GENERATIONS";
 
   return (
-    <div className="inline-flex flex-col w-[126px] rounded-2xl border-[2.5px] border-[#111827] bg-white text-[#111827] shadow-[3px_3px_0_#111827] overflow-hidden shrink-0 select-none">
+    <div className="edition-credit-pill inline-flex flex-col w-[126px] rounded-2xl border-[2.5px] border-[#111827] bg-white text-[#111827] shadow-[3px_3px_0_#111827] overflow-hidden shrink-0 select-none">
       <div className="flex flex-col items-center justify-center py-2.5 px-2">
         <div className="flex items-center gap-1">
           {isPro && <Crown className="h-4 w-4 text-[#FFB020]" />}
-          <span className={`font-heading text-2xl font-black leading-none ${empty ? "text-[#FF3E7F]" : "text-[#111827]"}`}>
+          <span data-empty={empty} className={`edition-credit-count font-heading text-2xl font-black leading-none ${empty ? "text-[#FF3E7F]" : "text-[#111827]"}`}>
             {credits}
           </span>
         </div>

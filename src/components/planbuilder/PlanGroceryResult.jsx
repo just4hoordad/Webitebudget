@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { useMonetization } from "@/lib/MonetizationContext";
+import { useDesignTheme } from "@/lib/DesignThemeContext";
+import { designThemeCopy } from "@/lib/themeCopy";
 import { categoryTranslations } from "@/lib/translations";
 import { euCategoryTranslations } from "@/lib/translations_eu";
 import {
@@ -64,6 +66,8 @@ export default function PlanGroceryResult({
 }) {
   const { t, currentLanguage } = useLanguage();
   const { isPro, openPricing } = useMonetization();
+  const { theme } = useDesignTheme();
+  const editionBadge = designThemeCopy(theme, currentLanguage?.code).smartBadge;
 
   // Active view: "grocery" or "prep"
   const [activeTab, setActiveTab] = useState("grocery");
@@ -282,7 +286,7 @@ export default function PlanGroceryResult({
   const boughtPct = activeItemsList.length > 0 ? Math.round((boughtCount / activeItemsList.length) * 100) : 0;
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div data-screen="result" className="max-w-3xl mx-auto space-y-5">
       {!readOnly && (
         <button
           type="button"
@@ -293,12 +297,12 @@ export default function PlanGroceryResult({
         </button>
       )}
 
-      {/* Bento Arcade Hero Header */}
-      <div className="bba-t bg-[#78a71b] text-[#111827] space-y-3">
+      {/* Result heading */}
+      <div className="result-heading bba-t bg-[#78a71b] text-[#111827] space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1.5">
             <span className="bba-sticker">
-              <Sparkles className="h-3.5 w-3.5 text-[#FFB020]" /> Loot List Ready
+              <Sparkles className="h-3.5 w-3.5" /> {theme === 'bento' ? 'Loot List Ready' : editionBadge}
             </span>
             <h1 className="font-heading text-2xl sm:text-3xl font-black tracking-tight text-[#111827]">
               {t("yourGroceryList")}
@@ -404,7 +408,7 @@ export default function PlanGroceryResult({
           </div>
 
           {/* Budget & Savings Summary Cards */}
-          <div className="space-y-4">
+          <div className="result-summary space-y-4">
             <div className="bba-t bg-[#FFB020] text-[#111827] flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="h-11 w-11 rounded-2xl bg-white border-[2.5px] border-[#111827] shadow-[2px_2px_0_#111827] flex items-center justify-center shrink-0">
@@ -460,7 +464,7 @@ export default function PlanGroceryResult({
           </div>
 
           {/* Export and Share Actions */}
-          <div className="flex flex-wrap gap-2.5 justify-end">
+          <div className="result-tools flex flex-wrap gap-2.5 justify-end">
             <Button onClick={shareGroceryList} size="sm" className="gap-2">
               <Share2 className="h-4 w-4" />
               {(SHARE_L[currentLanguage?.code] || SHARE_L.en).share}
@@ -476,20 +480,22 @@ export default function PlanGroceryResult({
           </div>
 
           {/* Sort toggle & Category / Store listings */}
-          <GroceryGroupedList
-            categories={groceries?.categories || []}
-            activeItems={activeItemsList}
-            removedItems={removedItems}
-            sortByStore={sortByStore}
-            setSortByStore={setSortByStore}
-            translateCategory={trCat}
-            stores={storesStr}
-            boughtItems={boughtItems}
-            onToggleBought={toggleBought}
-            onSwap={(it, cat) => setGrocerySwapTarget({ item: it, category: cat })}
-            onRemove={removeItem}
-            readOnly={readOnly}
-          />
+          <div className="result-grocery-items">
+            <GroceryGroupedList
+              categories={groceries?.categories || []}
+              activeItems={activeItemsList}
+              removedItems={removedItems}
+              sortByStore={sortByStore}
+              setSortByStore={setSortByStore}
+              translateCategory={trCat}
+              stores={storesStr}
+              boughtItems={boughtItems}
+              onToggleBought={toggleBought}
+              onSwap={(it, cat) => setGrocerySwapTarget({ item: it, category: cat })}
+              onRemove={removeItem}
+              readOnly={readOnly}
+            />
+          </div>
 
           {/* Add item button */}
           {!readOnly && (

@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import EditionCollection from '@/components/editions/EditionCollection';
+import EditionFilters from '@/components/editions/EditionFilters';
 import { base44 } from "@/api/base44Client";
 import { useLanguage } from "@/lib/LanguageContext";
 import { useAuth } from "@/lib/AuthContext";
@@ -70,7 +72,7 @@ export default function Community() {
 
   if (!isAuthenticated) {
     return (
-      <div className="max-w-md mx-auto py-8">
+      <div data-screen="entry" className="max-w-md mx-auto py-8">
         <div className="bba-t bba-locked-arcade border-[3px] border-[#111827] text-center space-y-4 py-8 px-6">
           <div className="h-14 w-14 rounded-2xl bg-[#FFB020] border-[3px] border-[#111827] shadow-[3px_3px_0_#000] flex items-center justify-center mx-auto relative">
             <Users className="h-7 w-7 text-[#111827]" />
@@ -110,7 +112,7 @@ export default function Community() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
+    <div data-screen="community" className="max-w-3xl mx-auto space-y-6">
       {/* Animated Community Header */}
       <div className="bba-t bg-[#7DD3FC] text-[#111827] space-y-3 relative overflow-hidden">
         <div className="flex items-start justify-between gap-3 flex-wrap">
@@ -152,7 +154,7 @@ export default function Community() {
       </div>
 
       {/* Diet filter chips */}
-      <div className="flex flex-wrap gap-2">
+      <EditionFilters className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => { setDietFilter(""); loadPlans(""); }}
@@ -177,7 +179,7 @@ export default function Community() {
             </button>
           );
         })}
-      </div>
+      </EditionFilters>
 
       {/* View toggle: Plans vs Recipes */}
       <div className="flex items-center gap-2">
@@ -229,7 +231,7 @@ export default function Community() {
             </p>
           </div>
         ) : (
-          <motion.div layout className="grid gap-3 sm:grid-cols-2">
+          <EditionCollection labels={plans.map(p=>p.name)} heading={t('communityTitle')} className="grid gap-3 sm:grid-cols-2">
             {plans.map((plan, i) => (
               <motion.div
                 key={plan.id}
@@ -240,7 +242,7 @@ export default function Community() {
                 <CommunityPlanCard plan={plan} onOpen={(p) => setSelectedId(p.id)} />
               </motion.div>
             ))}
-          </motion.div>
+          </EditionCollection>
         )
       ) : recipes.length === 0 ? (
         <div className="bba-t bg-[#FFB020] text-[#111827] p-8 text-center space-y-3">
@@ -252,7 +254,7 @@ export default function Community() {
           </p>
         </div>
       ) : (
-        <motion.div layout className="grid gap-3 sm:grid-cols-2">
+        <EditionCollection labels={recipes.map(r=>r.recipe?.title || r.mealName || t('recipe'))} heading={t('recipesTitle')} className="grid gap-3 sm:grid-cols-2">
           {recipes.map((entry, i) => (
             <motion.div
               key={entry.signature + "_" + entry.planId}
@@ -263,7 +265,7 @@ export default function Community() {
               <CommunityRecipeCard entry={entry} />
             </motion.div>
           ))}
-        </motion.div>
+        </EditionCollection>
       )}
 
       <CommunityPlanDetail

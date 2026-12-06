@@ -1,5 +1,8 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
+import EditionIntro from '@/components/editions/EditionIntro';
+import { introLocale } from '@/lib/introLocale';
+import { useDesignTheme } from '@/lib/DesignThemeContext';
 import { useLanguage } from "@/lib/LanguageContext";
 import { Utensils, CalendarDays, ShoppingBasket, ChefHat, Clock, ChevronDown, X, Sparkles, CheckCircle2, Flame, ArrowRight } from "lucide-react";
 
@@ -69,7 +72,7 @@ const STORES = [
   { name: "Edeka", bg: "#78a71b" },
 ];
 
-const DIET_PILLS = ["Balanced", "High-Protein", "Vegan", "Vegetarisch", "Halal"];
+const DIET_PILLS = ['balanced','highProtein','vegan','vegetarian','halal'];
 
 const GRID_DAYS = [
   { day: "Mon", b: "Skyr Bowl", l: "Couscous", d: "Salmon" },
@@ -78,10 +81,11 @@ const GRID_DAYS = [
 ];
 
 export default function PlanBuilderIntro({ open, onComplete }) {
-  const { currentLanguage } = useLanguage();
+  const { currentLanguage, t } = useLanguage();
+  const {theme}=useDesignTheme();
   const scrollerRef = useRef(null);
   const [activeStage, setActiveStage] = useState(0);
-  const c = COPY[currentLanguage?.code] || COPY.en;
+  const c = COPY[currentLanguage.code] || introLocale(currentLanguage.code,t,true);
 
   // Native scroll listener instead of useScroll({ container }) — the latter
   // fails to track when the scroller mounts conditionally (we return null
@@ -128,6 +132,7 @@ export default function PlanBuilderIntro({ open, onComplete }) {
   };
 
   if (!open) return null;
+  if(theme!=='bento')return <EditionIntro theme={theme} copy={c} onComplete={onComplete} onStart={onComplete}/>;
 
   const ScrollCue = ({ onClick, label }) => (
     <button type="button" onClick={onClick} className="w-full pt-2 flex flex-col items-center gap-1 text-xs font-heading font-extrabold opacity-80 hover:opacity-100">
@@ -180,12 +185,12 @@ export default function PlanBuilderIntro({ open, onComplete }) {
                 <div className="flex flex-wrap gap-1.5">
                   {DIET_PILLS.map((d, i) => (
                     <motion.span key={d} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 + i * 0.06 }} className={`text-[11px] font-heading font-black px-2.5 py-1 rounded-full border-2 border-[#111827] ${i === 1 ? "bg-[#FF3E7F] text-white" : "bg-white"}`}>
-                      {d}
+                      {t(d)}
                     </motion.span>
                   ))}
                 </div>
                 <div className="flex items-center justify-between bg-white rounded-xl border-2 border-[#111827] px-3 py-2">
-                  <span className="text-xs font-heading font-black uppercase tracking-wider flex items-center gap-1.5"><CalendarDays className="h-4 w-4" /> Days</span>
+                  <span className="text-xs font-heading font-black uppercase tracking-wider flex items-center gap-1.5"><CalendarDays className="h-4 w-4" /> {t('days')}</span>
                   <span className="font-heading text-xl font-black">7</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -212,9 +217,9 @@ export default function PlanBuilderIntro({ open, onComplete }) {
               <div className="space-y-2.5">
                 {GRID_DAYS.map((d, idx) => (
                   <motion.div key={d.day} initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: 0.5 }} transition={{ delay: idx * 0.1, type: "spring" }} className="border-[2.5px] border-[#111827] rounded-2xl bg-white p-3 shadow-[3px_3px_0_#111827] flex items-center gap-3 text-[#111827]">
-                    <span className="font-heading font-black text-xs bg-[#111827] text-[#F3F8E6] px-2 py-1 rounded-md">{d.day}</span>
+                    <span className="font-heading font-black text-xs bg-[#111827] text-[#F3F8E6] px-2 py-1 rounded-md">{new Intl.DateTimeFormat(currentLanguage.code,{weekday:'short',timeZone:'UTC'}).format(Date.UTC(2024,0,1+idx))}</span>
                     <div className="min-w-0 flex-1 grid grid-cols-3 gap-1.5">
-                      {[d.b, d.l, d.d].map((m, i) => (
+                      {(currentLanguage.code==='en' ? [d.b,d.l,d.d] : [[t('Milk & Dairy'),'Couscous',t('Fish')],[t('Grains'),t('Legumes'),t('recipeDish')],[t('Eggs'),'Wrap',t('Rice')]][idx]).map((m, i) => (
                         <span key={i} className="text-[10px] font-bold bg-[#F3F8E6] border border-[#111827] rounded-md px-1.5 py-1 text-center truncate">{m}</span>
                       ))}
                     </div>
@@ -223,7 +228,7 @@ export default function PlanBuilderIntro({ open, onComplete }) {
               </div>
 
               <motion.button type="button" initial={{ scale: 0.9 }} whileInView={{ scale: 1 }} viewport={{ once: false }} className="w-full rounded-full bg-[#78a71b] text-[#111827] border-[3px] border-[#111827] shadow-[3px_3px_0_#111827] font-heading font-black text-sm py-2.5 flex items-center justify-center gap-2">
-                <Sparkles className="h-4 w-4" /> Autofil week
+                <Sparkles className="h-4 w-4" /> {t('autoFillMeals')}
               </motion.button>
 
               <ScrollCue onClick={() => scrollToStage(2)} label={c.scrollHint} />
@@ -255,7 +260,7 @@ export default function PlanBuilderIntro({ open, onComplete }) {
                   </motion.div>
                 ))}
                 <div className="p-3 flex items-center justify-between bg-[#F3F8E6] text-[#111827]">
-                  <span className="text-xs font-heading font-black flex items-center gap-1.5"><Flame className="h-4 w-4 text-[#FF3E7F]" /> Total</span>
+                  <span className="text-xs font-heading font-black flex items-center gap-1.5"><Flame className="h-4 w-4 text-[#FF3E7F]" /> {t('estimatedTotal')}</span>
                   <span className="font-heading font-black text-lg">€18.40</span>
                 </div>
               </div>

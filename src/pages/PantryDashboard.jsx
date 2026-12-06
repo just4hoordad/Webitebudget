@@ -132,7 +132,7 @@ export default function PantryDashboard() {
   const topCat = chartData[0];
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
+    <div data-screen="pantry" className="max-w-3xl mx-auto space-y-6">
       <div className="bba-t bg-[#FFB020] text-[#111827] space-y-1.5">
         <span className="bba-sticker">
           <Package className="h-3.5 w-3.5" /> Pantry Stash

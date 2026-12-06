@@ -16,7 +16,7 @@ export default function About() {
   ];
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6 py-2">
+    <div data-screen="about" className="max-w-2xl mx-auto space-y-6 py-2">
       <div className="bba-t bg-card space-y-4">
         <span className="bba-sticker">
           {p.aboutTitle}

@@ -8,9 +8,9 @@ const L = {
 };
 
 export default function LastResultButton({ kind, alwaysShow = false, className = "" }) {
-  const { currentLanguage } = useLanguage();
+  const { currentLanguage,t } = useLanguage();
   useLocation(); // re-check storage on every navigation
-  const s = L[currentLanguage?.code] || L.en;
+  const s = L[currentLanguage.code] || {budget:t('lastBudget'),plan:t('lastPlan')};
   const budgetSearch = kind === "budget" ? getLastBudget() : null;
   const hasPlan = kind === "plan" && !!getLastPlan();
   if (!alwaysShow && !budgetSearch && !hasPlan) return null;

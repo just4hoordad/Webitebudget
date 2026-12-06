@@ -359,3 +359,388 @@
     display: none;
   }
 }
+
+/* ============================================================= */
+/*  SWITCHABLE APP DESIGNS — Basket & Receipt / Prep Station /   */
+/*  Fresh Market Map. Each block overrides the design tokens     */
+/*  and morphs the shared arcade utility classes (.bba-t, .bba-  */
+/*  chip, .bba-cta, .bba-pill, .bba-sticker, bb-shadow*, …) so    */
+/*  the whole app re-skins without touching every component.      */
+/*  Bento Arcade is the default (no theme class = :root).        */
+/* ============================================================= */
+
+/* ---------- BASKET & RECEIPT — butter-yellow receipt paper ----- */
+.theme-basket {
+  --font-heading: 'DM Mono', 'SFMono-Regular', 'Courier New', monospace;
+  --font-body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --background: 50 100% 94%;
+  --foreground: 78 11% 14%;
+  --card: 50 100% 98%;
+  --card-foreground: 78 11% 14%;
+  --popover: 50 100% 98%;
+  --popover-foreground: 78 11% 14%;
+  --primary: 152 44% 27%;
+  --primary-foreground: 50 100% 98%;
+  --secondary: 45 84% 81%;
+  --secondary-foreground: 78 11% 14%;
+  --muted: 45 70% 86%;
+  --muted-foreground: 78 8% 30%;
+  --accent: 152 44% 27%;
+  --accent-foreground: 50 100% 98%;
+  --destructive: 348 75% 45%;
+  --destructive-foreground: 50 100% 98%;
+  --border: 78 11% 14%;
+  --input: 78 11% 14%;
+  --ring: 152 44% 27%;
+  --radius: 0.5rem;
+  --chart-1: 152 44% 27%;
+  --chart-2: 28 89% 55%;
+  --chart-3: 45 84% 55%;
+  --chart-4: 199 60% 55%;
+  --chart-5: 262 40% 55%;
+  --sidebar-background: 50 100% 96%;
+  --sidebar-foreground: 78 11% 14%;
+  --sidebar-primary: 152 44% 27%;
+  --sidebar-primary-foreground: 50 100% 98%;
+  --sidebar-accent: 45 84% 81%;
+  --sidebar-accent-foreground: 78 11% 14%;
+  --sidebar-border: 78 11% 14%;
+  --sidebar-ring: 152 44% 27%;
+}
+.theme-basket body {
+  background-image: repeating-linear-gradient(0deg, transparent 0px, transparent 27px, rgba(38, 42, 33, 0.07) 27px, rgba(38, 42, 33, 0.07) 28px);
+  background-size: auto;
+}
+.theme-basket .bba-t {
+  border: 2px dashed #262A21;
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 rgba(38, 42, 33, 0.12);
+  padding: 18px;
+  font-family: var(--font-body);
+}
+.theme-basket .bba-t:hover,
+.theme-basket button.bba-t:hover,
+.theme-basket a.bba-t:hover {
+  box-shadow: 2px 2px 0 rgba(38, 42, 33, 0.18);
+  transform: translate(1px, 1px);
+}
+.theme-basket .bba-chip {
+  border: 2px dashed #262A21;
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 rgba(38, 42, 33, 0.12);
+  font-family: var(--font-heading);
+}
+.theme-basket .bba-chip-active {
+  background: #256541;
+  color: #FFFBEF;
+  border-style: solid;
+}
+.theme-basket .bba-cta {
+  border: 2px solid #262A21;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #262A21;
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+}
+.theme-basket .bba-cta:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #262A21;
+}
+.theme-basket .bba-pill {
+  border: 2px dashed #262A21;
+  border-radius: 10px;
+  background: #FFFBEF;
+  color: #262A21;
+  box-shadow: 2px 2px 0 rgba(38, 42, 33, 0.15);
+  font-family: var(--font-heading);
+}
+.theme-basket .bba-pill:hover,
+.theme-basket .bba-pill:focus-visible {
+  box-shadow: 1px 1px 0 rgba(38, 42, 33, 0.2);
+  transform: translate(1px, 1px);
+}
+.theme-basket .bba-sticker {
+  background: #256541;
+  color: #FFFBEF;
+  font-family: var(--font-heading);
+  letter-spacing: 0.06em;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 rgba(38, 42, 33, 0.25);
+  transform: rotate(-1.5deg);
+}
+.theme-basket .bba-progress-stripes {
+  background-image: linear-gradient(45deg, rgba(255,255,255,0.4) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.4) 75%, transparent 75%, transparent);
+}
+.theme-basket .bb-shadow,
+.theme-basket .bb-shadow-lg,
+.theme-basket .bb-shadow-glow {
+  border: 2px solid #262A21;
+  box-shadow: 3px 3px 0 rgba(38, 42, 33, 0.14);
+}
+.theme-basket.dark {
+  --background: 78 12% 10%;
+  --foreground: 50 100% 94%;
+  --card: 78 10% 14%;
+  --card-foreground: 50 100% 94%;
+  --popover: 78 10% 14%;
+  --popover-foreground: 50 100% 94%;
+  --secondary: 78 8% 18%;
+  --secondary-foreground: 50 100% 94%;
+  --muted: 78 8% 18%;
+  --muted-foreground: 50 30% 72%;
+  --sidebar-background: 78 10% 12%;
+  --sidebar-foreground: 50 100% 94%;
+  --sidebar-accent: 78 8% 18%;
+  --border: 152 44% 55%;
+  --input: 152 44% 55%;
+}
+.theme-basket.dark .bba-t,
+.theme-basket.dark .bb-shadow,
+.theme-basket.dark .bb-shadow-lg,
+.theme-basket.dark .bb-shadow-glow {
+  border-color: #FFFBEF;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.4);
+}
+
+/* ---------- PREP STATION — petrol enamel work surfaces --------- */
+.theme-prep {
+  --font-heading: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --background: 100 27% 95%;
+  --foreground: 185 62% 16%;
+  --card: 0 0% 100%;
+  --card-foreground: 185 62% 16%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 185 62% 16%;
+  --primary: 185 62% 22%;
+  --primary-foreground: 100 27% 95%;
+  --secondary: 167 34% 88%;
+  --secondary-foreground: 185 62% 16%;
+  --muted: 167 24% 90%;
+  --muted-foreground: 185 30% 32%;
+  --accent: 28 89% 55%;
+  --accent-foreground: 185 62% 16%;
+  --destructive: 348 75% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 185 62% 22%;
+  --input: 185 62% 22%;
+  --ring: 185 62% 22%;
+  --radius: 1rem;
+  --chart-1: 185 62% 30%;
+  --chart-2: 28 89% 55%;
+  --chart-3: 167 34% 55%;
+  --chart-4: 199 60% 60%;
+  --chart-5: 262 40% 60%;
+  --sidebar-background: 185 50% 18%;
+  --sidebar-foreground: 100 27% 95%;
+  --sidebar-primary: 28 89% 55%;
+  --sidebar-primary-foreground: 185 62% 16%;
+  --sidebar-accent: 185 40% 26%;
+  --sidebar-accent-foreground: 100 27% 95%;
+  --sidebar-border: 100 27% 95%;
+  --sidebar-ring: 28 89% 55%;
+}
+.theme-prep body {
+  background-image: linear-gradient(rgba(16, 63, 67, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(16, 63, 67, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.theme-prep .bba-t {
+  border: 2px solid #103F43;
+  border-radius: 18px;
+  box-shadow: 0 6px 0 rgba(16, 63, 67, 0.14);
+  padding: 18px;
+  animation: pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  transition: box-shadow 0.16s ease, transform 0.16s ease;
+}
+.theme-prep .bba-t:hover,
+.theme-prep button.bba-t:hover,
+.theme-prep a.bba-t:hover {
+  box-shadow: 0 3px 0 rgba(16, 63, 67, 0.2);
+  transform: translateY(3px);
+}
+.theme-prep button.bba-t:active,
+.theme-prep a.bba-t:active {
+  box-shadow: 0 0 0 rgba(16, 63, 67, 0.2);
+  transform: translateY(6px);
+}
+.theme-prep .bba-chip {
+  border: 2px solid #103F43;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 rgba(16, 63, 67, 0.14);
+  background: hsl(var(--card));
+  font-family: var(--font-heading);
+}
+.theme-prep .bba-chip:hover { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(16, 63, 67, 0.18); }
+.theme-prep .bba-chip-active { background: #F6AE72; color: #103F43; border-color: #103F43; }
+.theme-prep .bba-cta {
+  border: 2px solid #103F43;
+  border-radius: 14px;
+  box-shadow: 0 5px 0 #103F43;
+  font-family: var(--font-heading);
+}
+.theme-prep .bba-cta:hover:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #103F43; }
+.theme-prep .bba-cta:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 0 0 #103F43; }
+.theme-prep .bba-pill {
+  border: 2px solid #103F43;
+  border-radius: 14px;
+  background: #ECF4E9;
+  color: #103F43;
+  box-shadow: 0 3px 0 rgba(16, 63, 67, 0.16);
+  font-family: var(--font-heading);
+}
+.theme-prep .bba-pill:hover { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(16, 63, 67, 0.2); }
+.theme-prep .bba-pill:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(16, 63, 67, 0.2); }
+.theme-prep .bba-sticker {
+  background: #F6AE72;
+  color: #103F43;
+  font-family: var(--font-heading);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 rgba(16, 63, 67, 0.2);
+  transform: rotate(-2deg);
+}
+.theme-prep .bb-shadow,
+.theme-prep .bb-shadow-lg,
+.theme-prep .bb-shadow-glow {
+  border: 2px solid #103F43;
+  box-shadow: 0 5px 0 rgba(16, 63, 67, 0.16);
+}
+.theme-prep.dark {
+  --background: 190 40% 10%;
+  --foreground: 100 27% 95%;
+  --card: 190 32% 16%;
+  --card-foreground: 100 27% 95%;
+  --popover: 190 32% 16%;
+  --popover-foreground: 100 27% 95%;
+  --secondary: 190 26% 22%;
+  --secondary-foreground: 100 27% 95%;
+  --muted: 190 26% 22%;
+  --muted-foreground: 100 20% 72%;
+  --border: 167 34% 66%;
+  --input: 167 34% 66%;
+}
+.theme-prep.dark .bba-t,
+.theme-prep.dark .bb-shadow,
+.theme-prep.dark .bb-shadow-lg,
+.theme-prep.dark .bb-shadow-glow {
+  border-color: #87C3B4;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.4);
+}
+
+/* ---------- FRESH MARKET MAP — illustrated market stalls ------- */
+.theme-market {
+  --font-heading: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --background: 262 67% 93%;
+  --foreground: 285 41% 23%;
+  --card: 0 0% 100%;
+  --card-foreground: 285 41% 23%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 285 41% 23%;
+  --primary: 285 41% 28%;
+  --primary-foreground: 262 67% 93%;
+  --secondary: 262 50% 86%;
+  --secondary-foreground: 285 41% 23%;
+  --muted: 262 40% 88%;
+  --muted-foreground: 285 25% 38%;
+  --accent: 38 100% 62%;
+  --accent-foreground: 285 41% 23%;
+  --destructive: 348 75% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 285 41% 28%;
+  --input: 285 41% 28%;
+  --ring: 285 41% 28%;
+  --radius: 1.1rem;
+  --chart-1: 285 41% 35%;
+  --chart-2: 38 100% 62%;
+  --chart-3: 152 36% 40%;
+  --chart-4: 262 50% 60%;
+  --chart-5: 199 60% 60%;
+  --sidebar-background: 262 60% 90%;
+  --sidebar-foreground: 285 41% 23%;
+  --sidebar-primary: 285 41% 28%;
+  --sidebar-primary-foreground: 262 67% 93%;
+  --sidebar-accent: 38 100% 80%;
+  --sidebar-accent-foreground: 285 41% 23%;
+  --sidebar-border: 285 41% 28%;
+  --sidebar-ring: 285 41% 28%;
+}
+.theme-market body {
+  background-image: radial-gradient(rgba(67, 35, 82, 0.1) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+.theme-market .bba-t {
+  border: 2.5px solid #432352;
+  border-radius: 22px;
+  box-shadow: 4px 4px 0 rgba(67, 35, 82, 0.18);
+  padding: 18px;
+  animation: pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  transition: box-shadow 0.16s ease, transform 0.16s ease;
+}
+.theme-market .bba-t:hover,
+.theme-market button.bba-t:hover,
+.theme-market a.bba-t:hover {
+  box-shadow: 2px 2px 0 rgba(67, 35, 82, 0.24);
+  transform: translate(2px, 2px);
+}
+.theme-market .bba-chip {
+  border: 2.5px solid #432352;
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 rgba(67, 35, 82, 0.16);
+  background: hsl(var(--card));
+  font-family: var(--font-heading);
+}
+.theme-market .bba-chip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 rgba(67, 35, 82, 0.2); }
+.theme-market .bba-chip-active { background: #FFCE82; color: #432352; border-color: #432352; }
+.theme-market .bba-cta {
+  border: 2.5px solid #432352;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 #432352;
+  font-family: var(--font-heading);
+}
+.theme-market .bba-cta:hover:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #432352; }
+.theme-market .bba-cta:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 #432352; }
+.theme-market .bba-pill {
+  border: 2.5px solid #432352;
+  border-radius: 999px;
+  background: #E5DBFA;
+  color: #432352;
+  box-shadow: 2px 2px 0 rgba(67, 35, 82, 0.18);
+  font-family: var(--font-heading);
+}
+.theme-market .bba-pill:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(67, 35, 82, 0.22); }
+.theme-market .bba-pill:active { transform: translate(3px, 3px); box-shadow: 0 0 0 rgba(67, 35, 82, 0.22); }
+.theme-market .bba-sticker {
+  background: #432352;
+  color: #FFCE82;
+  font-family: var(--font-heading);
+  border-radius: 12px;
+  box-shadow: 2.5px 2.5px 0 #FFCE82;
+  transform: rotate(-2deg);
+}
+.theme-market .bb-shadow,
+.theme-market .bb-shadow-lg,
+.theme-market .bb-shadow-glow {
+  border: 2.5px solid #432352;
+  box-shadow: 4px 4px 0 rgba(67, 35, 82, 0.18);
+}
+.theme-market.dark {
+  --background: 280 30% 12%;
+  --foreground: 262 67% 92%;
+  --card: 280 26% 18%;
+  --card-foreground: 262 67% 92%;
+  --popover: 280 26% 18%;
+  --popover-foreground: 262 67% 92%;
+  --secondary: 280 22% 24%;
+  --secondary-foreground: 262 67% 92%;
+  --muted: 280 22% 24%;
+  --muted-foreground: 262 40% 74%;
+  --border: 262 50% 70%;
+  --input: 262 50% 70%;
+}
+.theme-market.dark .bba-t,
+.theme-market.dark .bb-shadow,
+.theme-market.dark .bb-shadow-lg,
+.theme-market.dark .bb-shadow-glow {
+  border-color: #E5DBFA;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+}

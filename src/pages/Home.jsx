@@ -1,4 +1,7 @@
 import { useState } from "react";
+import {useLocation} from 'react-router-dom';
+import { useDesignTheme } from '@/lib/DesignThemeContext';
+import EditionHome from '@/components/editions/EditionHome';
 import { motion } from "framer-motion";
 import PlanModeChooser from "@/components/PlanModeChooser";
 import HeroSection from "@/components/HeroSection";
@@ -27,6 +30,39 @@ a.bba-t,.bba-btn{cursor:pointer;text-decoration:none;color:inherit}
 .bba-btn:active{box-shadow:0 0 0 #111827;transform:translate(4px,4px)}
 .bba-b1{background:#78a71b}.bba-b2{background:#fff}
 .bba-btn svg{width:18px;height:18px}
+.bba-hero .bba-acts{gap:12px;padding-top:4px;align-items:stretch}
+.bba-hero .bba-acts{align-items:center}
+.bba-hero .bba-b1{position:relative;isolation:isolate;overflow:visible;justify-content:space-between;gap:16px;min-height:78px;padding:12px 14px 12px 26px;font-size:clamp(1.4rem,4.2vw,1.75rem);line-height:1.05;letter-spacing:-.035em;background:linear-gradient(110deg,hsl(80 90% 72%),hsl(80 80% 55%) 64%,hsl(80 76% 47%));box-shadow:0 6px 0 #111827,0 14px 28px -8px rgba(120,167,27,.6),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(17,24,39,.18)}
+.bba-hero .bba-b1::after{content:'';position:absolute;inset:0;border-radius:999px;background:radial-gradient(circle at 18% 50%,rgba(255,255,255,.5),transparent 45%);pointer-events:none;z-index:0}
+.bba-hero .bba-b1>span,.bba-hero .bba-b1>svg{position:relative;z-index:1}
+.bba-hero .bba-b1 .bba-hero-badge{position:absolute;top:-9px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#FF3E7F;color:#fff;border:2px solid #111827;border-radius:999px;box-shadow:2px 2px 0 #111827;transform:rotate(6deg)}
+.bba-hero .bba-b1 .bba-hero-badge svg{width:11px;height:11px;padding:0;background:transparent;stroke:#fff}
+.bba-hero .bba-b1::before{content:'';position:absolute;z-index:0;inset:0;border-radius:999px;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.55) 48%,rgba(255,255,255,.75) 52%,transparent 66%);background-size:280% 100%;background-position:180% 0;pointer-events:none;animation:bbaShine 2.6s ease-in-out infinite}
+.bba-hero .bba-b1 svg{flex:none;width:40px;height:40px;padding:10px;border-radius:50%;background:#111827;stroke:hsl(80 85% 72%);transition:transform .18s ease}
+.bba-hero .bba-b1:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.bba-hero .bba-b1:active{transform:translateY(4px);box-shadow:0 1px 0 #111827}
+.bba-hero .bba-b2{align-self:center;flex:none;min-height:44px;max-width:100%;padding:4px 12px;border:0;box-shadow:none;background:transparent;color:hsl(var(--foreground));font-weight:700;font-size:.875rem}
+.bba-hero .bba-b2:hover{text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.bba-hero .bba-b1:hover svg{transform:translateX(3px)}}
+@keyframes bbaHeroPulse{0%,100%{box-shadow:0 6px 0 #111827,0 14px 28px -8px rgba(120,167,27,.55),0 0 0 0 rgba(120,167,27,.45),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(17,24,39,.18)}50%{box-shadow:0 6px 0 #111827,0 20px 42px -4px rgba(120,167,27,.85),0 0 0 8px rgba(120,167,27,.18),inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(17,24,39,.18)}}
+@keyframes bbaShine{0%{background-position:180% 0}55%,100%{background-position:-120% 0}}
+@keyframes bbaHeroFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-4px) rotate(.4deg)}}
+@media(prefers-reduced-motion:no-preference){.bba-hero .bba-b1{animation:bbaHeroPulse 2.4s ease-in-out infinite,bbaHeroFloat 3.6s ease-in-out infinite}}
+.bba-hero .bba-b1:hover{animation-play-state:paused}
+.bba-hero-pointers{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.bba-spark{position:absolute;display:block}
+.bba-spark-icon{color:#FFB020;filter:drop-shadow(1.5px 1.5px 0 #111827)}
+.bba-pointer-icon{width:36px;height:36px;color:#FF3E7F;filter:drop-shadow(2px 2px 0 #111827)}
+.bba-point-hand{position:absolute;z-index:2}
+.bba-point-hand-l{bottom:24%;left:-6px}
+.bba-point-arrow{position:absolute;bottom:20%;right:6px;z-index:2}
+@media(max-width:480px){.bba-point-hand-l{bottom:22%}.bba-point-arrow{right:4px}.bba-pointer-icon{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.bba-hero-pointers{display:none}}
+.bba-btn-pointer{position:relative;display:flex;justify-content:center;align-items:center;margin-bottom:-6px;z-index:3;pointer-events:none}
+.bba-tap-bubble{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 8px;font-family:var(--font-heading);font-weight:900;font-size:13px;letter-spacing:-.01em;color:#111827;background:#fff;border:2.5px solid #111827;border-radius:14px 14px 14px 4px;box-shadow:2px 2px 0 #111827;transform:rotate(-3deg)}
+.bba-tap-arrow{width:18px;height:18px;color:#FF3E7F;flex:none;animation:bbaTapBob 1s ease-in-out infinite}
+@keyframes bbaTapBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.bba-btn-pointer{display:none}}
 .bba-f{display:flex;flex-direction:column;gap:12px;align-items:flex-start;height:100%}
 .bba-ic{flex:none;width:48px;height:48px;border:3px solid #111827;border-radius:16px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:3px 3px 0 #111827}
 .bba-ic svg{width:24px;height:24px}
@@ -55,6 +91,8 @@ a.bba-t,.bba-btn{cursor:pointer;text-decoration:none;color:inherit}
 
 export default function Home() {
   const { t } = useLanguage();
+  const { theme } = useDesignTheme();
+  const {pathname}=useLocation();
   const [showIntro, setShowIntro] = useState(() => {
     try {
       return !localStorage.getItem(INTRO_STORAGE_KEY);
@@ -75,8 +113,8 @@ export default function Home() {
   return (
     <>
       <style>{BENTO_ARCADE_CSS}</style>
-      <ScrollIntro open={showIntro} onComplete={handleCompleteIntro} />
-      <div className="bba-pg -mx-2 sm:mx-0">
+      <ScrollIntro open={showIntro && pathname === '/'} onComplete={handleCompleteIntro} />
+      {theme !== 'bento' ? <EditionHome theme={theme} onIntro={() => setShowIntro(true)} /> : <div className="bba-pg -mx-2 sm:mx-0">
         <HeroSection onOpenIntro={() => setShowIntro(true)} />
 
         {/* 3-Column Bento Feature Power-Ups */}
@@ -97,7 +135,7 @@ export default function Home() {
                 </svg>
               </div>
               <span className="text-[10px] font-heading font-black uppercase px-2.5 py-1 rounded-full bg-white border-2 border-[#111827] shadow-[2px_2px_0_#111827]">
-                🏷️ Price Engine
+                🏷️ {t('stores')}
               </span>
             </div>
             <div>
@@ -121,7 +159,7 @@ export default function Home() {
                 </svg>
               </div>
               <span className="text-[10px] font-heading font-black uppercase px-2.5 py-1 rounded-full bg-white border-2 border-[#111827] shadow-[2px_2px_0_#111827]">
-                🥑 Custom Macros
+                🥑 {t('nutritionNav')}
               </span>
             </div>
             <div>
@@ -145,7 +183,7 @@ export default function Home() {
                 </svg>
               </div>
               <span className="text-[10px] font-heading font-black uppercase px-2.5 py-1 rounded-full bg-white border-2 border-[#111827] shadow-[2px_2px_0_#111827]">
-                ✨ Zero Waste
+                ✨ {t('pbViewList')}
               </span>
             </div>
             <div>
@@ -156,7 +194,7 @@ export default function Home() {
         </div>
 
         <PlanModeChooser />
-      </div>
+      </div>}
     </>
   );
 }

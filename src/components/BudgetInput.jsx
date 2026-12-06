@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import { Euro } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -28,33 +28,41 @@ const HINT = {
   el: "Κάντε κλικ στον αριθμό για να εισάγετε τον ακριβή μηνιαίο προϋπολογισμό σας",
 };
 
-export default function BudgetInput({ value, onChange, label }) {
+export default function BudgetInput({ value, onChange, label, compact }) {
   const { currentLanguage } = useLanguage();
+  const id = useId();
   const [draft, setDraft] = useState(String(value));
   useEffect(() => { setDraft(String(value)); }, [value]);
+
+  const pill = (
+    <div className="edition-amount inline-flex items-center gap-1 shrink-0 bg-[#FFB020] text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0_#111827] font-heading font-black text-xl px-3 py-1 rounded-xl">
+      <Euro className="h-5 w-5 shrink-0" />
+      <input
+        id={id}
+        type="number"
+        inputMode="numeric"
+        min={0}
+        max={2400}
+        value={draft}
+        onFocus={e => e.target.select()}
+        onChange={e => {
+          setDraft(e.target.value);
+          const val = parseInt(e.target.value, 10);
+          if (!isNaN(val) && val > 0) onChange(Math.min(2400, val));
+        }}
+        onBlur={() => setDraft(String(value))}
+        className="w-16 shrink-0 bg-transparent text-[#111827] font-heading font-black text-xl focus:outline-none text-right"
+      />
+    </div>
+  );
+
+  if (compact) return pill;
 
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between">
-        <label className="text-sm font-medium text-foreground">{label}</label>
-        <div className="flex items-center gap-1 bg-[#FFB020] text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0_#111827] font-heading font-black text-xl px-3 py-1 rounded-xl">
-          <Euro className="h-5 w-5 shrink-0" />
-          <input
-            type="number"
-            inputMode="numeric"
-            min={0}
-            max={2400}
-            value={draft}
-            onFocus={e => e.target.select()}
-            onChange={e => {
-              setDraft(e.target.value);
-              const val = parseInt(e.target.value, 10);
-              if (!isNaN(val) && val > 0) onChange(Math.min(2400, val));
-            }}
-            onBlur={() => setDraft(String(value))}
-            className="w-20 bg-transparent text-[#111827] font-heading font-black text-xl focus:outline-none text-right"
-          />
-        </div>
+        <label htmlFor={id} className="budget-input-label text-sm font-medium text-foreground">{label}</label>
+        {pill}
       </div>
       <p className="text-xs text-muted-foreground text-right">{HINT[currentLanguage?.code] || HINT.en}</p>
     </div>

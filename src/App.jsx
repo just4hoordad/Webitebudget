@@ -23,10 +23,12 @@ import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
+import Mfa from '@/pages/Mfa';
 import { AuthProvider } from '@/lib/AuthContext';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { MonetizationProvider } from '@/lib/MonetizationContext';
+import { DesignThemeProvider } from '@/lib/DesignThemeContext';
 
 function App() {
   return (
@@ -35,6 +37,7 @@ function App() {
       <LanguageProvider>
         <QueryClientProvider client={queryClientInstance}>
           <MonetizationProvider>
+          <DesignThemeProvider>
           <Router>
             <ScrollToTop />
             <Routes>
@@ -42,6 +45,7 @@ function App() {
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
+              <Route path="/mfa" element={<Mfa />} />
               <Route element={<Layout />}>
                 <Route path="/" element={null} />
                 <Route path="/budget" element={null} />
@@ -65,6 +69,7 @@ function App() {
               <Route path="*" element={<PageNotFound />} />
             </Routes>
           </Router>
+          </DesignThemeProvider>
           </MonetizationProvider>
           <Toaster />
         </QueryClientProvider>

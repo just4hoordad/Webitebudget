@@ -1,13 +1,15 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { useLanguage } from "@/lib/LanguageContext";
 
-const COLORS = { protein: "#78a71b", carbs: "#7DD3FC", fats: "#FF3E7F" };
+const COLORS = { protein: 'var(--macro-protein, #78a71b)', carbs: 'var(--macro-carbs, #7DD3FC)', fats: 'var(--macro-fats, #FF3E7F)' };
 
 // kcal per gram
 const KCAL_PER_GRAM = { protein: 4, carbs: 4, fats: 9 };
 
 export default function MacroChart({ calories, macros, totalGrams, days = 1 }) {
-  const { t } = useLanguage();
+  const { t, currentLanguage } = useLanguage();
+  const de = currentLanguage?.code === 'de';
+  const label = (key, en, german) => { const text = t(key); return text && text !== key ? text : de ? german : en; };
 
   // When totalGrams from the generated grocery list is available, compute the
   // actual macro split from the real per-item protein/carb/fat grams instead of
@@ -50,23 +52,23 @@ export default function MacroChart({ calories, macros, totalGrams, days = 1 }) {
   const totalPct = pct.protein + pct.carbs + pct.fats;
 
   return (
-    <div className="bba-t bg-card text-card-foreground">
+    <div className="edition-macro-chart bba-t bg-card text-card-foreground">
       <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
         <div className="flex items-center gap-2">
           <span className="bba-sticker">🥑 Macros</span>
           <h3 className="font-heading font-black text-base uppercase tracking-tight text-foreground">
-            {t("macroBreakdown") || "Macro breakdown"}
+            {label('macroBreakdown', 'Macro breakdown', 'Makronährstoffe')}
           </h3>
         </div>
         <span className="text-xs font-heading font-extrabold bg-[#FFB020] text-[#111827] border-2 border-[#111827] px-2.5 py-0.5 rounded-full shadow-[2px_2px_0_#111827]">
-          {kcal} kcal/day {t("target") || "target"}
+          {kcal} kcal/day {label('target', 'target', 'Ziel')}
         </span>
       </div>
       <div className="flex flex-col sm:flex-row items-center gap-6">
         <div className="relative w-44 h-44 shrink-0">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
-              <Pie data={data} dataKey="value" nameKey="name" innerRadius={50} outerRadius={80} paddingAngle={3} stroke="#111827" strokeWidth={2.5}>
+              <Pie data={data} dataKey="value" nameKey="name" innerRadius={50} outerRadius={80} paddingAngle={3} stroke="var(--macro-stroke, #111827)" strokeWidth={2.5}>
                 {data.map((entry, i) => (
                   <Cell key={i} fill={entry.color} />
                 ))}
@@ -76,7 +78,7 @@ export default function MacroChart({ calories, macros, totalGrams, days = 1 }) {
                   if (!active || !payload?.length) return null;
                   const p = payload[0].payload;
                   return (
-                    <div className="bg-white text-[#111827] border-2 border-[#111827] rounded-xl px-3 py-2 text-xs shadow-[3px_3px_0_#111827]">
+                    <div className="edition-macro-tooltip bg-white text-[#111827] border-2 border-[#111827] rounded-xl px-3 py-2 text-xs shadow-[3px_3px_0_#111827]">
                       <p className="font-heading font-black">{p.name}</p>
                       <p className="font-bold text-[#111827]/75">{p.grams}g · {p.value}%</p>
                     </div>
@@ -86,7 +88,7 @@ export default function MacroChart({ calories, macros, totalGrams, days = 1 }) {
             </PieChart>
           </ResponsiveContainer>
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span className="text-[10px] font-heading font-black uppercase text-muted-foreground">{t("target") || "target"}</span>
+            <span className="text-[10px] font-heading font-black uppercase text-muted-foreground">{label('target', 'target', 'Ziel')}</span>
             <span className="font-heading text-xl font-black text-foreground">{kcal}</span>
             <span className="text-[10px] font-bold text-muted-foreground">kcal/day</span>
           </div>
@@ -95,7 +97,7 @@ export default function MacroChart({ calories, macros, totalGrams, days = 1 }) {
           {data.map((d) => (
             <div
               key={d.name}
-              className="flex items-center justify-between gap-3 rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] px-3.5 py-2.5 shadow-[2px_2px_0_#111827]"
+              className="edition-macro-row flex items-center justify-between gap-3 rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] px-3.5 py-2.5 shadow-[2px_2px_0_#111827]"
             >
               <div className="flex items-center gap-2.5">
                 <span className="h-4 w-4 rounded-md border-2 border-[#111827]" style={{ background: d.color }} />
@@ -109,9 +111,9 @@ export default function MacroChart({ calories, macros, totalGrams, days = 1 }) {
               </div>
             </div>
           ))}
-          {totalPct !== 100 && (
+          {!hasActual && totalPct !== 100 && (
             <p className="text-xs font-bold text-destructive pt-1">
-              {t("macrosSumHint") || `Needs 100% (currently ${totalPct}%)`}
+              {label('macrosSumHint', `Needs 100% (currently ${totalPct}%)`, `Die Anteile müssen 100 % ergeben (aktuell ${totalPct} %).`)}
             </p>
           )}
         </div>

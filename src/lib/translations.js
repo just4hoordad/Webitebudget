@@ -205,7 +205,7 @@ const translations = {
     // Homepage / Dashboard
     heroHeadline: "Eat well on",
     heroHeadline2: "any budget",
-    heroLead: "Smart meal plans and grocery lists based on real German supermarket prices. Save money, eat healthy, stress less.",
+    heroLead: "New to Germany and wondering what you can cook on your budget? You don’t need to be a chef. Tell us what you like and what you can spend. We’ll help you decide what to buy and show you how to turn it into dinner.",
     startPlanning: "Start planning",
     browseCommunity: "Browse community",
     welcomeBack: "Welcome back",
@@ -445,7 +445,7 @@ const translations = {
     // Homepage / Dashboard
     heroHeadline: "Gut essen mit",
     heroHeadline2: "jedem Budget",
-    heroLead: "Intelligente Mahlzeitenpläne und Einkaufslisten basierend auf echten deutschen Supermarktpreisen. Geld sparen, gesund essen, weniger Stress.",
+    heroLead: "Neu in Deutschland und noch keine Idee, was du mit deinem Budget kochen kannst? Du musst kein Küchenprofi sein. Sag uns, was dir schmeckt und wie viel du ausgeben möchtest. Wir zeigen dir, was du einkaufen kannst und wie daraus dein Abendessen wird.",
     startPlanning: "Jetzt planen",
     browseCommunity: "Community entdecken",
     welcomeBack: "Willkommen zurück",

@@ -13,6 +13,13 @@ import { useMonetization } from "@/lib/MonetizationContext";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import Footer from "@/components/Footer";
+import EditionNav from '@/components/editions/EditionNav';
+import EditionDirectory from '@/components/editions/EditionDirectory';
+import '@/components/editions/editions.css';
+import '@/components/editions/pages.css';
+import '@/components/editions/stations.css';
+import '@/components/editions/groceries.css';
+import '@/components/editions/editionSurfaces.css';
 import HomePage from "../pages/Home";
 import BudgetPlannerPage from "@/pages/BudgetPlanner";
 import { modeText } from "@/lib/translations_modes";
@@ -20,6 +27,9 @@ import SavedMealPlansPage from "../pages/SavedMealPlans";
 import MealPlanPage from "../pages/MealPlan";
 import PlanBuilderPage from "@/pages/PlanBuilder";
 import GenerationBadge from "@/components/GenerationBadge";
+import DesignThemeSwitcher from "@/components/DesignThemeSwitcher";
+import { useDesignTheme } from "@/lib/DesignThemeContext";
+import { designThemeCopy } from "@/lib/themeCopy";
 import { useState, useEffect } from "react";
 
 function LogoMark({ className = "" }) {
@@ -39,6 +49,8 @@ export default function Layout() {
   const [moreOpen, setMoreOpen] = useState(false);
   const { isPro, credits, openPricing, openDonation, clearProStatus } = useMonetization();
   const { isAuthenticated, user, logout, navigateToLogin } = useAuth();
+  const { theme: designTheme } = useDesignTheme();
+  const dCopy = designThemeCopy(designTheme, currentLanguage?.code);
   const showUpgrade = !isPro;
 
   useEffect(() => {
@@ -88,7 +100,7 @@ export default function Layout() {
     { path: "/dashboard", label: t("dashboardNav") || "Dashboard", icon: LayoutDashboard, badgeBg: "bg-[#78a71b]" },
     { path: "/community", label: t("communityNav") || "Community", icon: Users, badgeBg: "bg-[#7DD3FC]", proOnly: true, promote: true },
     { path: "/recipes", label: t("recipesTitle") || "Recipes", icon: ChefHat, badgeBg: "bg-[#FF8FB5]" },
-    { path: "/pantry", label: "Pantry", icon: Package, badgeBg: "bg-[#FFB020]" },
+    { path: "/pantry", label: t('pantryNav'), icon: Package, badgeBg: "bg-[#FFB020]" },
     { path: "/profile", label: t("profileNav") || "Profile", icon: User, badgeBg: "bg-[#C084FC]" },
     { path: "/about", label: t("aboutNav"), icon: Info, badgeBg: "bg-[#F3F8E6]" },
     { path: "/contact", label: t("contactNav"), icon: Mail, badgeBg: "bg-[#F3F8E6]" },
@@ -98,7 +110,8 @@ export default function Layout() {
   const navLinkBase = "relative flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-heading font-extrabold transition-all select-none";
 
   return (
-    <div className="min-h-screen bg-background flex">
+    <div className={designTheme === 'bento' ? 'min-h-screen bg-background flex' : 'edition-shell'} data-route={location.pathname.slice(1) || 'home'}>
+      {designTheme !== 'bento' && <EditionNav theme={designTheme} items={navItems} onMenu={() => setMoreOpen(true)} />}
       {/* Sidebar — desktop only */}
       <aside className="hidden md:flex flex-col w-64 bg-sidebar border-r-[3px] border-[#111827] dark:border-[#78a71b] sticky top-0 h-screen shrink-0 z-50">
         {/* Logo */}
@@ -115,7 +128,7 @@ export default function Layout() {
         {/* Nav */}
         <nav className="flex-1 px-3.5 py-4 space-y-1.5 overflow-y-auto scrollbar-hide">
           <p className="px-2 pb-1 text-[10px] font-heading font-black uppercase tracking-[0.14em] text-muted-foreground">
-            🎮 Play Modes
+            {dCopy.primaryGroup}
           </p>
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -146,7 +159,7 @@ export default function Layout() {
           )}
           <div className="pt-4 mt-4 border-t-2 border-dashed border-[#111827]/20 dark:border-[#78a71b]/30 space-y-1">
             <p className="px-2 pb-1 text-[10px] font-heading font-black uppercase tracking-[0.14em] text-muted-foreground">
-              ✨ Arcade Hub
+              {dCopy.secondaryGroup}
             </p>
             {secondaryNavItems.map((item) => {
               const Icon = item.icon;
@@ -231,6 +244,7 @@ export default function Layout() {
               {t("installApp")}
             </button>
           )}
+          <DesignThemeSwitcher />
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <div className="flex-1 min-w-0">
@@ -276,6 +290,7 @@ export default function Layout() {
                   <span className="text-[11px]">{t("signInNav")}</span>
                 </button>
               )}
+              <DesignThemeSwitcher variant="icon" />
               <ThemeToggle />
               <LanguageSwitcher />
             </div>
@@ -284,6 +299,7 @@ export default function Layout() {
 
         {/* Main content */}
         <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-6 pb-36 md:px-8 md:pb-8">
+          {designTheme !== 'bento' && !isRoot && <EditionDirectory theme={designTheme} path={location.pathname}/>}
           {/* Always-mounted tab pages — hidden via CSS to preserve state */}
           <div style={{ display: location.pathname === "/" ? "block" : "none" }}>
             <HomePage />
@@ -365,17 +381,18 @@ export default function Layout() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setMoreOpen(false)}
-                className="md:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
+                className="edition-menu-overlay md:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
               />
               <motion.div
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
                 exit={{ y: "100%" }}
                 transition={{ type: "spring", damping: 30, stiffness: 320 }}
-                className="md:hidden fixed bottom-0 left-0 right-0 z-50 rounded-t-3xl bg-card border-t-[3px] border-[#111827] dark:border-[#78a71b] p-5 shadow-[0_-6px_0_#111827]"
+                className="edition-menu md:hidden fixed bottom-0 left-0 right-0 z-50 rounded-t-3xl bg-card border-t-[3px] border-[#111827] dark:border-[#78a71b] p-5 shadow-[0_-6px_0_#111827]"
                 style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 24px)" }}
               >
                 <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-[#111827]/25 dark:bg-foreground/30" />
+                {designTheme !== 'bento' && <div className="flex items-center justify-between mb-4"><ThemeToggle/><LanguageSwitcher/><button type="button" className="bba-chip px-3 py-2" onClick={() => setMoreOpen(false)}>{t('close') || 'Close'}</button></div>}
                 {!isAuthenticated ? (
                   <button
                     onClick={() => { setMoreOpen(false); navigateToLogin(); }}
@@ -461,6 +478,7 @@ export default function Layout() {
                   })}
                 </div>
                 <div className="mt-4 space-y-2">
+                  <DesignThemeSwitcher />
                   {showUpgrade && <UpgradeBanner onClick={() => { setMoreOpen(false); openPricing(); }} variant="sheet" />}
                   <SupportUsButton onClick={() => { setMoreOpen(false); openDonation(); }} variant="sheet" />
                 </div>

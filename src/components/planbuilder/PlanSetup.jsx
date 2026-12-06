@@ -64,7 +64,7 @@ export default function PlanSetup({ diet, setDiet, days, setDays, people, setPeo
   });
 
   return (
-    <div ref={formRef} className="space-y-6">
+    <div data-screen="setup" ref={formRef} className="space-y-6">
       <div className="bba-t bg-[#78a71b] text-[#111827] space-y-1.5">
         <span className="bba-sticker">
           <ShoppingCart className="h-3.5 w-3.5" /> {t("planBuilderBadge")}
@@ -124,7 +124,7 @@ export default function PlanSetup({ diet, setDiet, days, setDays, people, setPeo
       </SetupPart>
 
       <SetupPart part="days" icon={CalendarDays} label={t("durationDays") || "Duration"}>
-        <div className={`rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4 ${disabledCls("days")}`}>
+        <div className={`edition-duration-panel rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4 ${disabledCls("days")}`}>
           <DurationInput value={days} onChange={setDays} onCommit={() => completePart("days")} max={maxDays} />
         </div>
       </SetupPart>

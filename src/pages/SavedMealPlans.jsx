@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import EditionCollection from '@/components/editions/EditionCollection';
+import EditionFilters from '@/components/editions/EditionFilters';
 import { useLanguage } from "@/lib/LanguageContext";
 import { useMonetization } from "@/lib/MonetizationContext";
 import { Link, useLocation } from "react-router-dom";
@@ -165,7 +167,7 @@ export default function SavedMealPlans() {
 
   return (
     <PullToRefresh onRefresh={loadPlans}>
-      <div className="max-w-3xl mx-auto space-y-6">
+      <div data-screen="saved" className="max-w-3xl mx-auto space-y-6">
         <div className="bba-t bg-[#FFB020] text-[#111827] flex items-start justify-between gap-3">
           <div className="space-y-1">
             <span className="bba-sticker">Saved Library</span>
@@ -186,7 +188,7 @@ export default function SavedMealPlans() {
         </div>
 
         {/* Search + Filter */}
-        <div className="flex flex-col sm:flex-row gap-2.5">
+        <EditionFilters className="flex flex-col sm:flex-row gap-2.5">
           <div className="relative flex-1">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
@@ -212,7 +214,7 @@ export default function SavedMealPlans() {
             <option value="halal">{t("halal") || "Halal"}</option>
             <option value="frozen">{t("frozenFoods") || "Frozen"}</option>
           </select>
-        </div>
+        </EditionFilters>
 
         {/* Google Calendar sync */}
         <div className="bba-t bg-[#F3F8E6] dark:bg-card text-[#111827] dark:text-foreground flex items-center justify-between gap-3 flex-wrap">
@@ -253,7 +255,7 @@ export default function SavedMealPlans() {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-4 min-w-0">
+          <EditionCollection labels={plans.map(p=>p.name)} heading={t('savedMealPlans')} className="grid grid-cols-1 gap-4 min-w-0">
             {plans.map((plan) => (
               <div key={plan.id} className="bba-t bg-card p-5 space-y-3 min-w-0 overflow-hidden">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -523,7 +525,7 @@ export default function SavedMealPlans() {
                 ))}
               </div>
             ))}
-          </div>
+          </EditionCollection>
         )}
       </div>
       <SharePlanModal plan={sharePlan} open={!!sharePlan} onClose={() => setSharePlan(null)} />

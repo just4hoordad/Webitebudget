@@ -1,3 +1,4 @@
+import EditionGroceryGroup from '@/components/editions/EditionGroceryGroup';
 import GroceryItemRow from "@/components/GroceryItemRow";
 import StoreBadge from "@/components/StoreBadge";
 import GrocerySortToggle from "@/components/GrocerySortToggle";
@@ -36,7 +37,7 @@ export default function GroceryGroupedList({
           const catTotal = visibleItems.reduce((s, it) => s + (Number(it.price) || 0), 0);
           const headerBg = CAT_HEADER_BGS[catIdx % CAT_HEADER_BGS.length];
           return (
-            <div key={category.name} className="bba-t bg-card text-card-foreground p-0 overflow-hidden">
+            <EditionGroceryGroup key={category.name} title={translateCategory(category.name)} total={catTotal} count={visibleItems.length} index={catIdx}>
               <div className={`${headerBg} text-[#111827] border-b-[3px] border-[#111827] px-4 sm:px-5 py-3 flex items-center justify-between gap-2`}>
                 <h2 className="font-heading font-black text-sm uppercase tracking-wider text-[#111827]">
                   {translateCategory(category.name)}
@@ -65,7 +66,7 @@ export default function GroceryGroupedList({
                   />
                 ))}
               </div>
-            </div>
+            </EditionGroceryGroup>
           );
         })
       ) : (
@@ -82,7 +83,7 @@ export default function GroceryGroupedList({
               const storeTotal = storeItems.reduce((s, it) => s + (Number(it.price) || 0), 0);
               const headerBg = CAT_HEADER_BGS[sIdx % CAT_HEADER_BGS.length];
               return (
-                <div key={storeName} className="bba-t bg-card text-card-foreground p-0 overflow-hidden">
+                <EditionGroceryGroup key={storeName} title={storeName==='__other__'?'Other':storeName} total={storeTotal} count={storeItems.length} index={sIdx}>
                   <div className={`${headerBg} text-[#111827] border-b-[3px] border-[#111827] px-4 sm:px-5 py-3 flex items-center justify-between gap-2`}>
                     <div className="flex items-center gap-2 min-w-0">
                       {storeName !== "__other__" && <StoreBadge store={storeName} />}
@@ -114,7 +115,7 @@ export default function GroceryGroupedList({
                       />
                     ))}
                   </div>
-                </div>
+                </EditionGroceryGroup>
               );
             });
         })()

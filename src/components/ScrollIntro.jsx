@@ -1,4 +1,7 @@
 import { useRef, useState, useEffect } from "react";
+import EditionIntro from '@/components/editions/EditionIntro';
+import { introLocale } from '@/lib/introLocale';
+import { useDesignTheme } from '@/lib/DesignThemeContext';
 import { useNavigate } from "react-router-dom";
 import { motion, useMotionValue, useTransform, useSpring, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -8,15 +11,15 @@ const COPY = {
   en: {
     skip: "Skip intro",
     scrollHint: "Scroll to see how it works",
-    step1Badge: "STEP 01 · YOUR RULES",
-    step1Title: "Set your budget & pick your stores",
-    step1Desc: "Slide to your weekly or monthly food budget and tap the German supermarkets near you — Aldi, Lidl, REWE, Edeka, Penny, or Netto.",
-    step2Badge: "STEP 02 · AI MEAL ARCHITECT",
-    step2Title: "Get a meal plan built for your diet",
-    step2Desc: "Balanced, High-Protein, Vegan, Vegetarian, or Halal — our AI builds a complete daily menu with exact calories, macros, and step-by-step recipes.",
-    step3Badge: "STEP 03 · SMARTEST BASKET",
-    step3Title: "Shop the cheapest store for every item",
-    step3Desc: "We match every ingredient to real German shelf prices and weekly flyers so you never overpay at the checkout.",
+    step1Badge: "STEP 01 · YOUR BUDGET",
+    step1Title: "New to Germany? Start with your food budget.",
+    step1Desc: "Pick a supermarket near you and tell us what you want to spend. You don’t have to know the price of everything yet.",
+    step2Badge: "STEP 02 · YOUR MEALS",
+    step2Title: "What’s for dinner when it’s just you?",
+    step2Desc: "Tell us what you like to eat and how many days you’re planning for. We’ll suggest meals so you don’t have to start from scratch each night.",
+    step3Badge: "STEP 03 · SHOP & COOK",
+    step3Title: "You don’t need to be a chef.",
+    step3Desc: "Take your grocery list to the shop, with estimated prices beside each item. Back home, pick a meal and follow the recipe one step at a time.",
     readyBadge: "YOU'RE READY!",
     startBtn: "Start Planning Now",
     exploreBtn: "Enter BudgetBite",
@@ -25,15 +28,15 @@ const COPY = {
   de: {
     skip: "Intro überspringen",
     scrollHint: "Scrollen & entdecken, wie es funktioniert",
-    step1Badge: "SCHRITT 01 · DEINE REGELN",
-    step1Title: "Budget festlegen & Märkte wählen",
-    step1Desc: "Wähle dein Budget und deine Lieblingsmärkte in deiner Nähe — Aldi, Lidl, REWE, Edeka, Penny oder Netto.",
-    step2Badge: "SCHRITT 02 · KI-ERNÄHRUNGSPLAN",
-    step2Title: "Dein Ernährungsplan nach Maß",
-    step2Desc: "Ausgewogen, High-Protein, Vegan, Vegetarisch oder Halal — inklusive Kalorien, Makros und einfachen Kochrezepten.",
-    step3Badge: "SCHRITT 03 · CLEVER EINKAUFEN",
-    step3Title: "Jedes Produkt zum besten Supermarktpreis",
-    step3Desc: "Wir vergleichen echte deutsche Supermarktpreise und aktuelle Angebote für deine komplette Einkaufsliste.",
+    step1Badge: "SCHRITT 01 · DEIN BUDGET",
+    step1Title: "Neu in Deutschland? Fang mit deinem Budget an.",
+    step1Desc: "Wähle einen Supermarkt in deiner Nähe und sag uns, wie viel du ausgeben möchtest. Du musst die Preise noch nicht auswendig kennen.",
+    step2Badge: "SCHRITT 02 · DEINE MAHLZEITEN",
+    step2Title: "Was koche ich heute für mich?",
+    step2Desc: "Sag uns, was dir schmeckt und für wie viele Tage du planst. Wir schlagen dir Gerichte vor, damit du nicht jeden Abend neu überlegen musst.",
+    step3Badge: "SCHRITT 03 · EINKAUFEN & KOCHEN",
+    step3Title: "Du musst kein Küchenprofi sein.",
+    step3Desc: "Auf deiner Einkaufsliste steht bei jeder Zutat ein geschätzter Preis. Such dir zu Hause ein Gericht aus und koche es mit dem Rezept Schritt für Schritt nach.",
     readyBadge: "STARTKLAR!",
     startBtn: "Jetzt Plan erstellen",
     exploreBtn: "Zur Startseite",
@@ -57,11 +60,12 @@ const SAMPLE_ITEMS = [
 ];
 
 export default function ScrollIntro({ open, onComplete }) {
-  const { currentLanguage } = useLanguage();
+  const { currentLanguage, t } = useLanguage();
   const navigate = useNavigate();
+  const {theme}=useDesignTheme();
   const scrollerRef = useRef(null);
   const [activeStage, setActiveStage] = useState(0);
-  const c = COPY[currentLanguage?.code] || COPY.en;
+  const c = COPY[currentLanguage.code] || introLocale(currentLanguage.code,t,false);
 
   // Native scroll listener instead of useScroll({ container }) — the latter
   // fails to track when the scroller mounts conditionally (we return null
@@ -111,6 +115,7 @@ export default function ScrollIntro({ open, onComplete }) {
   };
 
   if (!open) return null;
+  if(theme!=='bento')return <EditionIntro theme={theme} copy={c} onComplete={onComplete} onStart={()=>{onComplete();navigate('/budget')}}/>;
 
   return (
     <AnimatePresence>
@@ -191,14 +196,14 @@ export default function ScrollIntro({ open, onComplete }) {
               <div className="rounded-2xl bg-[#78a71b] text-[#111827] border-[3px] border-[#111827] shadow-[4px_4px_0_#111827] p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-heading font-black uppercase tracking-wider flex items-center gap-1.5">
-                    <Wallet className="h-4 w-4" /> Weekly Budget
+                    <Wallet className="h-4 w-4" /> {t('yourBudget')}
                   </span>
                   <motion.span
                     animate={{ scale: [1, 1.08, 1] }}
                     transition={{ duration: 2, repeat: Infinity }}
                     className="font-heading text-2xl font-black bg-white px-3 py-0.5 rounded-full border-2 border-[#111827]"
                   >
-                    €45 / wk
+                    {new Intl.NumberFormat(currentLanguage.code,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(45)} / {new Intl.NumberFormat(currentLanguage.code,{style:'unit',unit:'week',unitDisplay:'short'}).format(1)}
                   </motion.span>
                 </div>
                 <div className="h-3 rounded-full bg-white border-2 border-[#111827] overflow-hidden p-0.5">
@@ -221,7 +226,7 @@ export default function ScrollIntro({ open, onComplete }) {
                     >
                       <span className="font-heading font-black text-xs">{s.name}</span>
                       <span className="text-[10px] font-bold bg-white/90 px-1 rounded border border-[#111827]">
-                        {s.deal}
+                        {s.deal.startsWith('-') ? s.deal : '✓'}
                       </span>
                     </motion.div>
                   ))}
@@ -280,9 +285,9 @@ export default function ScrollIntro({ open, onComplete }) {
                   >
                     <div className="min-w-0">
                       <span className="text-[10px] font-heading font-black uppercase tracking-wider bg-[#111827] text-[#F3F8E6] px-2 py-0.5 rounded-md">
-                        {m.slot}
+                        {t(m.slot.toLowerCase())}
                       </span>
-                      <p className="font-heading font-black text-sm mt-1 truncate">{m.dish}</p>
+                      <p className="font-heading font-black text-sm mt-1 truncate">{currentLanguage.code === 'en' ? m.dish : [t('Milk & Dairy'), 'Couscous', t('Fish')][idx]}</p>
                     </div>
                     <div className="text-right shrink-0">
                       <span className="block text-xs font-heading font-black flex items-center gap-0.5 justify-end">
@@ -371,7 +376,7 @@ export default function ScrollIntro({ open, onComplete }) {
                 onClick={() => scrollToStage(3)}
                 className="w-full pt-1 flex flex-col items-center gap-1 text-xs font-heading font-extrabold text-[#111827]"
               >
-                <span>Final step ↓</span>
+                <span>{t('onboardingNext')} ↓</span>
                 <motion.div
                   animate={{ y: [0, 6, 0] }}
                   transition={{ duration: 1.4, repeat: Infinity }}
@@ -397,11 +402,11 @@ export default function ScrollIntro({ open, onComplete }) {
               </span>
 
               <h2 className="font-heading text-3xl sm:text-4xl font-black tracking-tight leading-none text-[#111827]">
-                Ready to slash your grocery bill?
+                {c.startBtn}
               </h2>
 
               <p className="text-sm font-bold text-[#111827]/85 max-w-xs mx-auto">
-                No sign-up needed to try. Build your first German supermarket meal plan in under 30 seconds.
+                {t('planSubtitle')}
               </p>
 
               <div className="space-y-3 pt-2">

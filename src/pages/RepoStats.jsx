@@ -47,7 +47,7 @@ export default function RepoStats() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5 py-2">
+    <div data-screen="statistics" className="max-w-3xl mx-auto space-y-5 py-2">
       {/* Header */}
       <div className="bba-t bg-[#78a71b] text-[#111827] space-y-2">
         <span className="bba-sticker">GitHub Arcade</span>

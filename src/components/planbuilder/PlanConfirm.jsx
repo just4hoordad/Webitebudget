@@ -20,15 +20,15 @@ export default function PlanConfirm({ plan, people, diet, stores, prepEnabled, o
   ];
 
   return (
-    <div className="space-y-5">
+    <div data-screen="confirmation" className="space-y-5">
       <button
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-xs font-heading font-extrabold text-[#111827] bg-white border-2 border-[#111827] shadow-[2px_2px_0_#111827] rounded-full px-3.5 py-1.5 hover:translate-x-[1px] hover:translate-y-[1px] transition-transform"
+        className="edition-planner-action inline-flex items-center gap-1.5 text-xs font-heading font-extrabold text-[#111827] bg-white border-2 border-[#111827] shadow-[2px_2px_0_#111827] rounded-full px-3.5 py-1.5 hover:translate-x-[1px] hover:translate-y-[1px] transition-transform"
       >
         <ArrowLeft className="h-3.5 w-3.5" /> {L("editPlan", "Edit my meals")}
       </button>
 
-      <div className="bba-t bg-[#7DD3FC] text-[#111827] space-y-1.5">
+      <div className="edition-planner-summary bba-t bg-[#7DD3FC] text-[#111827] space-y-1.5">
         <span className="bba-sticker">
           <Sparkles className="h-3.5 w-3.5" /> Ready Check
         </span>
@@ -44,7 +44,7 @@ export default function PlanConfirm({ plan, people, diet, stores, prepEnabled, o
         {facts.map(([k, v], idx) => (
           <div
             key={k}
-            className={`${FACT_BGS[idx % FACT_BGS.length]} text-[#111827] border-[2.5px] border-[#111827] rounded-2xl px-3.5 py-3 shadow-[3px_3px_0_#111827]`}
+            className={`edition-planner-fact ${FACT_BGS[idx % FACT_BGS.length]} text-[#111827] border-[2.5px] border-[#111827] rounded-2xl px-3.5 py-3 shadow-[3px_3px_0_#111827]`}
           >
             <p className="text-[10px] font-heading font-black uppercase tracking-wider text-[#111827]/75">{k}</p>
             <p className="text-base font-heading font-black text-[#111827] truncate mt-0.5">{v}</p>

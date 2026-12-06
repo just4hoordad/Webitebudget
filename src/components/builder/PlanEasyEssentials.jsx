@@ -1,4 +1,5 @@
 import { useLanguage } from "@/lib/LanguageContext";
+import EditionStations from '@/components/editions/EditionStations';
 import DurationInput from "@/components/DurationInput";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, SlidersHorizontal, Leaf, Beef, Fish, Wheat, Scale, Microwave, Store } from "lucide-react";
@@ -17,69 +18,12 @@ const DIETS = [
   { id: "frozen", nameKey: "frozenFoods", Icon: Microwave },
 ];
 
-const MORE = {
-  en: "Want more control? Switch to Detailed",
-  de: "Mehr Kontrolle? Wechsle zu Detailliert",
-  fr: "Plus de contrôle ? Passez en Détaillé",
-  es: "¿Más control? Cambia a Detallado",
-  ar: "تريد تحكماً أكثر؟ بدّل إلى المفصل",
-  ru: "Больше контроля? Перейдите к Подробно",
-  uk: "Більше контролю? Перейдіть до Детально",
-  fa: "کنترل بیشتر؟ به تفصیلی تغییر دهید",
-  zh: "想要更多控制？切换到详细模式",
-  vi: "Muốn kiểm soát thêm? Chuyển sang Chi tiết",
-  tr: "Daha fazla kontrol mü? Detaylı'ya geç",
-};
 
-const FREE_HINT = {
-  en: "Free plan: 1 store. Upgrade for multiple.",
-  de: "Gratis-Tarif: 1 Geschäft. Upgrade für mehrere.",
-  fr: "Plan gratuit : 1 magasin. Passez au supérieur pour plus.",
-  es: "Plan gratuito: 1 tienda. Mejora para más.",
-  ar: "الباقة المجانية: متجر واحد. ترقَّ للمزيد.",
-  ru: "Бесплатный план: 1 магазин. Обновите для большего.",
-  uk: "Безкоштовний план: 1 магазин. Оновіть для більшого.",
-  fa: "پلن رایگان: ۱ فروشگاه. ارتقا برای بیشتر.",
-  zh: "免费计划：1家店。升级可选更多。",
-  vi: "Gói miễn phí: 1 cửa hàng. Nâng cấp để chọn thêm.",
-  tr: "Ücretsiz plan: 1 mağaza. Daha fazlası için yükseltin.",
-};
-
-const PRO_HINT = {
-  en: "Up to 4 stores per plan.",
-  de: "Bis zu 4 Geschäfte pro Plan.",
-  fr: "Jusqu'à 4 magasins par plan.",
-  es: "Hasta 4 tiendas por plan.",
-  ar: "حتى 4 متاجر لكل خطة.",
-  ru: "До 4 магазинов на план.",
-  uk: "До 4 магазинів на план.",
-  fa: "تا ۴ فروشگاه برای هر برنامه.",
-  zh: "每个计划最多4家店。",
-  vi: "Tối đa 4 cửa hàng mỗi kế hoạch.",
-  tr: "Her plan için en fazla 4 mağaza.",
-};
-
-const PICK_HINT = {
-  en: "Pick at least one store to continue",
-  de: "Wähle mindestens ein Geschäft",
-  fr: "Choisissez au moins un magasin",
-  es: "Elige al menos una tienda",
-  ar: "اختر متجراً واحداً على الأقل",
-  ru: "Выберите хотя бы один магазин",
-  uk: "Оберіть хоча б один магазин",
-  fa: "حداقل یک فروشگاه انتخاب کنید",
-  zh: "请至少选择一家店",
-  vi: "Chọn ít nhất một cửa hàng",
-  tr: "Devam etmek için en az bir mağaza seçin",
-};
 
 export default function PlanEasyEssentials({ diet, setDiet, days, setDays, people, setPeople, onBuild, canBuild, maxDays, onSwitchDetailed, stores, toggleStore, isPro }) {
-  const { t, currentLanguage } = useLanguage();
+  const { t } = useLanguage();
   const { openPricing } = useMonetization();
-  const more = MORE[currentLanguage?.code] || MORE.en;
-  const freeHint = FREE_HINT[currentLanguage?.code] || FREE_HINT.en;
-  const proHint = PRO_HINT[currentLanguage?.code] || PRO_HINT.en;
-  const pickHint = PICK_HINT[currentLanguage?.code] || PICK_HINT.en;
+  const more = t('switchDetailed'), freeHint = t('freeStoreHint'), proHint = t('proStoreHint'), pickHint = t('pickStoreHint');
 
   const handleStoreClick = (storeId) => {
     if (stores.includes(storeId)) {
@@ -96,9 +40,9 @@ export default function PlanEasyEssentials({ diet, setDiet, days, setDays, peopl
 
   return (
     <div className="space-y-5">
-      <div className="bba-t bg-card p-5 sm:p-6 space-y-6">
+      <EditionStations labels={[t('dietPreference'),t('preferredStores'),t('numberOfPeople'),t('durationDays')]} className="bba-t bg-card p-5 sm:p-6 space-y-6">
         <div className="space-y-3">
-          <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
+          <label className="edition-step-label text-sm font-heading font-black text-foreground flex items-center gap-2">
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#78a71b] text-[#111827] border-2 border-[#111827] text-xs">1</span>
             {t("dietPreference") || "Diet"}
           </label>
@@ -126,7 +70,7 @@ export default function PlanEasyEssentials({ diet, setDiet, days, setDays, peopl
         {/* Stores */}
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
+            <label className="edition-step-label text-sm font-heading font-black text-foreground flex items-center gap-2">
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#FF8FB5] text-[#111827] border-2 border-[#111827] text-xs">2</span>
               <Store className="h-4 w-4 text-primary" />
               {t("preferredStores") || "Preferred stores"}
@@ -163,7 +107,7 @@ export default function PlanEasyEssentials({ diet, setDiet, days, setDays, peopl
           </div>
           {isPro ? (
             <p className="text-xs font-bold text-muted-foreground flex items-center gap-1.5">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#FFB020] border border-[#111827] shrink-0" />
+              <span className="edition-store-hint-dot inline-block w-2 h-2 rounded-full bg-[#FFB020] border border-[#111827] shrink-0" />
               {proHint}
             </p>
           ) : (
@@ -179,7 +123,7 @@ export default function PlanEasyEssentials({ diet, setDiet, days, setDays, peopl
         </div>
 
         <div className="space-y-3">
-          <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
+          <label className="edition-step-label text-sm font-heading font-black text-foreground flex items-center gap-2">
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#FFB020] text-[#111827] border-2 border-[#111827] text-xs">3</span>
             {t("numberOfPeople")}
           </label>
@@ -198,15 +142,15 @@ export default function PlanEasyEssentials({ diet, setDiet, days, setDays, peopl
         </div>
 
         <div className="space-y-3">
-          <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
+          <label className="edition-step-label text-sm font-heading font-black text-foreground flex items-center gap-2">
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#7DD3FC] text-[#111827] border-2 border-[#111827] text-xs">4</span>
             {t("durationDays") || "Duration"}
           </label>
-          <div className="rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4">
+          <div className="edition-duration-panel rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4">
             <DurationInput value={Number(days) || 1} onChange={setDays} max={maxDays} />
           </div>
         </div>
-      </div>
+      </EditionStations>
 
       {stores.length === 0 && (
         <p className="text-xs text-destructive text-center font-heading font-bold -mt-2">⚠️ {pickHint}</p>

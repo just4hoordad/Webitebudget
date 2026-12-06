@@ -33,7 +33,7 @@ export default function WeekMealRow({
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2, delay: index * 0.045, ease: "easeOut" }}
-        className="py-2.5 last:pb-1 md:py-3 md:px-3.5 md:rounded-2xl md:border-2 md:border-dashed md:border-[#111827]/35 md:dark:border-[#78a71b]/40 md:bg-[#F3F8E6]/40 md:dark:bg-secondary/30 flex items-center justify-between gap-2"
+        className="wmg-meal py-2.5 last:pb-1 md:py-3 md:px-3.5 md:rounded-2xl md:border-2 md:border-dashed md:border-[#111827]/35 md:dark:border-[#78a71b]/40 md:bg-[#F3F8E6]/40 md:dark:bg-secondary/30 flex items-center justify-between gap-2"
       >
         <span
           className={`${slotBg} inline-flex items-center px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-heading font-black uppercase tracking-wider text-[#111827] border-[1.5px] border-[#111827] shadow-[1px_1px_0_#111827]`}
@@ -83,7 +83,8 @@ export default function WeekMealRow({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.22, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-      className={`py-2.5 border-b-2 border-[#111827]/10 dark:border-white/10 last:border-b-0 last:pb-1 md:border-2 md:last:border-b-2 md:rounded-2xl md:p-3.5 md:flex md:flex-col md:justify-between md:shadow-[2.5px_2.5px_0_#111827] md:dark:shadow-[2.5px_2.5px_0_#000] transition-colors ${
+      data-locked={!!locked}
+      className={`wmg-meal py-2.5 border-b-2 border-[#111827]/10 dark:border-white/10 last:border-b-0 last:pb-1 md:border-2 md:last:border-b-2 md:rounded-2xl md:p-3.5 md:flex md:flex-col md:justify-between md:shadow-[2.5px_2.5px_0_#111827] md:dark:shadow-[2.5px_2.5px_0_#000] transition-colors ${
         locked
           ? "md:bg-[#FF8FB5]/20 md:dark:bg-[#FF3E7F]/15 md:border-[#111827] md:dark:border-[#FF8FB5]"
           : "md:bg-[#F3F8E6]/75 md:dark:bg-secondary/65 md:border-[#111827] md:dark:border-[#78a71b]/70"

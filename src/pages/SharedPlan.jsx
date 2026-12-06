@@ -1,5 +1,8 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
+import { useDesignTheme } from "@/lib/DesignThemeContext";
+import DesignThemeSwitcher from "@/components/DesignThemeSwitcher";
+import { CookingPot, NotebookPen, ReceiptText, Store } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useLanguage } from "@/lib/LanguageContext";
 import PlanGroceryResult from "@/components/planbuilder/PlanGroceryResult";
@@ -9,7 +12,10 @@ import { toast } from "sonner";
 
 export default function SharedPlan() {
   const { token } = useParams();
+  const { theme } = useDesignTheme();
   const { t } = useLanguage();
+  const Mark = { basket: ReceiptText, field: NotebookPen, prep: CookingPot, market: Store }[theme];
+  const hasEditionMast = theme !== 'bento';
   const navigate = useNavigate();
   const [plan, setPlan] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -115,8 +121,14 @@ export default function SharedPlan() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-3xl mx-auto p-4 sm:p-6">
+    <div className="edition-share min-h-screen bg-background">
+      {hasEditionMast && (
+        <header className="edition-share-mast">
+          <Link to="/" className="edition-brand"><Mark aria-hidden="true" />BudgetBite</Link>
+          <div className="edition-tools"><DesignThemeSwitcher variant="icon" /></div>
+        </header>
+      )}
+      <main className="edition-share-paper max-w-3xl mx-auto p-4 sm:p-6">
         <PlanGroceryResult
           grocery={plan.groceryList}
           prep={plan.prep}
@@ -127,7 +139,7 @@ export default function SharedPlan() {
           readOnly
           footer={footer}
         />
-      </div>
+      </main>
     </div>
   );
 }
