@@ -20,6 +20,9 @@ import SavedMealPlansPage from "../pages/SavedMealPlans";
 import MealPlanPage from "../pages/MealPlan";
 import PlanBuilderPage from "@/pages/PlanBuilder";
 import GenerationBadge from "@/components/GenerationBadge";
+import DesignThemeSwitcher from "@/components/DesignThemeSwitcher";
+import { useDesignTheme } from "@/lib/DesignThemeContext";
+import { designThemeCopy } from "@/lib/themeCopy";
 import { useState, useEffect } from "react";
 
 function LogoMark({ className = "" }) {
@@ -39,6 +42,8 @@ export default function Layout() {
   const [moreOpen, setMoreOpen] = useState(false);
   const { isPro, credits, openPricing, openDonation, clearProStatus } = useMonetization();
   const { isAuthenticated, user, logout, navigateToLogin } = useAuth();
+  const { theme: designTheme } = useDesignTheme();
+  const dCopy = designThemeCopy(designTheme, currentLanguage?.code);
   const showUpgrade = !isPro;
 
   useEffect(() => {
@@ -115,7 +120,7 @@ export default function Layout() {
         {/* Nav */}
         <nav className="flex-1 px-3.5 py-4 space-y-1.5 overflow-y-auto scrollbar-hide">
           <p className="px-2 pb-1 text-[10px] font-heading font-black uppercase tracking-[0.14em] text-muted-foreground">
-            🎮 Play Modes
+            {dCopy.primaryGroup}
           </p>
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -146,7 +151,7 @@ export default function Layout() {
           )}
           <div className="pt-4 mt-4 border-t-2 border-dashed border-[#111827]/20 dark:border-[#78a71b]/30 space-y-1">
             <p className="px-2 pb-1 text-[10px] font-heading font-black uppercase tracking-[0.14em] text-muted-foreground">
-              ✨ Arcade Hub
+              {dCopy.secondaryGroup}
             </p>
             {secondaryNavItems.map((item) => {
               const Icon = item.icon;
@@ -231,6 +236,7 @@ export default function Layout() {
               {t("installApp")}
             </button>
           )}
+          <DesignThemeSwitcher />
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <div className="flex-1 min-w-0">
@@ -276,6 +282,7 @@ export default function Layout() {
                   <span className="text-[11px]">{t("signInNav")}</span>
                 </button>
               )}
+              <DesignThemeSwitcher variant="icon" />
               <ThemeToggle />
               <LanguageSwitcher />
             </div>
@@ -461,6 +468,7 @@ export default function Layout() {
                   })}
                 </div>
                 <div className="mt-4 space-y-2">
+                  <DesignThemeSwitcher />
                   {showUpgrade && <UpgradeBanner onClick={() => { setMoreOpen(false); openPricing(); }} variant="sheet" />}
                   <SupportUsButton onClick={() => { setMoreOpen(false); openDonation(); }} variant="sheet" />
                 </div>

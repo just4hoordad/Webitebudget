@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useLanguage } from "@/lib/LanguageContext";
+import { useDesignTheme } from "@/lib/DesignThemeContext";
+import { designThemeCopy } from "@/lib/themeCopy";
 import HeroJourneyAnimation from "./visuals/HeroJourneyAnimation";
 import { Trophy } from "lucide-react";
 
@@ -27,7 +29,9 @@ const itemVariants = {
 };
 
 export default function HeroSection({ onOpenIntro }) {
-  const { t } = useLanguage();
+  const { t, currentLanguage } = useLanguage();
+  const { theme: designTheme } = useDesignTheme();
+  const dCopy = designThemeCopy(designTheme, currentLanguage?.code);
   const heroRef = useRef(null);
   const [interactionCount, setInteractionCount] = useState(0);
 
@@ -67,7 +71,7 @@ export default function HeroSection({ onOpenIntro }) {
         <div className="flex items-center gap-2 flex-wrap">
           <span className="bba-sticker">
             <span className="inline-block h-2 w-2 rounded-full bg-[#78a71b] animate-pulse" />
-            Smart Grocery Arcade
+            {dCopy.smartBadge}
           </span>
           {interactionCount > 0 && (
             <motion.span
@@ -87,7 +91,7 @@ export default function HeroSection({ onOpenIntro }) {
             onClick={onOpenIntro}
             className="text-[11px] font-heading font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border-2 border-[#111827] bg-[#FFB020] text-[#111827] shadow-[2px_2px_0_#111827] cursor-pointer"
           >
-            ▶ How it works
+            {dCopy.howItWorks}
           </motion.button>
         )}
       </motion.div>

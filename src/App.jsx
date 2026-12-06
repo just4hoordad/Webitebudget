@@ -27,6 +27,7 @@ import { AuthProvider } from '@/lib/AuthContext';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { MonetizationProvider } from '@/lib/MonetizationContext';
+import { DesignThemeProvider } from '@/lib/DesignThemeContext';
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
       <LanguageProvider>
         <QueryClientProvider client={queryClientInstance}>
           <MonetizationProvider>
+          <DesignThemeProvider>
           <Router>
             <ScrollToTop />
             <Routes>
@@ -65,6 +67,7 @@ function App() {
               <Route path="*" element={<PageNotFound />} />
             </Routes>
           </Router>
+          </DesignThemeProvider>
           </MonetizationProvider>
           <Toaster />
         </QueryClientProvider>
