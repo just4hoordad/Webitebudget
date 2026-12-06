@@ -22,16 +22,20 @@ export default function BudgetPlanner() {
     const run = () => {
       const el = document.getElementById("plan-form");
       if (!el) return;
-      el.scrollIntoView({ block: "start", behavior: "instant" });
-      const topY = window.scrollY;
+      const rect = el.getBoundingClientRect();
+      const stickyHeader = 56;
+      const restY = Math.max(0, window.scrollY + rect.top - stickyHeader - 8);
+      // Land directly on the planning section.
+      window.scrollTo(0, restY);
+      // Peek: reveal the budget section above, then settle back down.
       t1 = setTimeout(() => {
-        window.scrollTo({ top: Math.max(0, topY - 150), behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
         t2 = setTimeout(() => {
-          window.scrollTo({ top: topY, behavior: "smooth" });
-        }, 650);
-      }, 320);
+          window.scrollTo({ top: restY, behavior: "smooth" });
+        }, 620);
+      }, 260);
     };
-    t3 = setTimeout(run, 80);
+    t3 = setTimeout(run, 120);
     return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
   }, [location.pathname, location.hash]);
 
