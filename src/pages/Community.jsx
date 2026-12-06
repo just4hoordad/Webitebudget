@@ -4,10 +4,11 @@ import { useLanguage } from "@/lib/LanguageContext";
 import { useAuth } from "@/lib/AuthContext";
 import { useMonetization } from "@/lib/MonetizationContext";
 import CommunityPlanCard from "@/components/community/CommunityPlanCard";
+import CommunityRecipeCard from "@/components/community/CommunityRecipeCard";
 import CommunityPlanDetail from "@/components/community/CommunityPlanDetail";
 import CommunityProLock from "@/components/community/CommunityProLock";
 import ProLockBadge from "@/components/monetization/ProLockBadge";
-import { Users, Loader2, LogIn, Lock } from "lucide-react";
+import { Users, Loader2, LogIn, Lock, ChefHat, LayoutGrid } from "lucide-react";
 import { motion } from "framer-motion";
 
 const DIET_FILTERS = [
@@ -26,9 +27,11 @@ export default function Community() {
   const { isAuthenticated, isLoadingAuth, navigateToLogin } = useAuth();
   const { isPro, openPricing } = useMonetization();
   const [plans, setPlans] = useState([]);
+  const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [dietFilter, setDietFilter] = useState("");
+  const [view, setView] = useState("plans");
   const [selectedId, setSelectedId] = useState(null);
 
   const loadPlans = async (diet = dietFilter) => {
@@ -37,6 +40,7 @@ export default function Community() {
     try {
       const res = await base44.functions.invoke("getCommunityPlans", { diet: diet || undefined });
       setPlans(res.data?.items || []);
+      setRecipes(res.data?.recipes || []);
     } catch (e) {
       setError(e?.data?.error || (t("loadError") || "Failed to load community plans"));
     } finally {
@@ -175,7 +179,37 @@ export default function Community() {
         })}
       </div>
 
-      {/* Plans grid */}
+      {/* View toggle: Plans vs Recipes */}
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setView("plans")}
+          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-heading font-black border-[2.5px] border-[#111827] transition-all ${
+            view === "plans" ? "bg-[#78a71b] text-[#111827] shadow-[3px_3px_0_#111827] -translate-y-0.5" : "bg-card text-foreground hover:bg-secondary/70 shadow-[2px_2px_0_#111827]"
+          }`}
+        >
+          <LayoutGrid className="h-3.5 w-3.5" />
+          {t("plansTitle") || "Plans"}
+          <span className={`ml-0.5 inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full text-[10px] px-1 ${view === "plans" ? "bg-[#111827] text-[#78a71b]" : "bg-[#111827]/10 text-foreground"}`}>
+            {plans.length}
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setView("recipes")}
+          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-heading font-black border-[2.5px] border-[#111827] transition-all ${
+            view === "recipes" ? "bg-[#78a71b] text-[#111827] shadow-[3px_3px_0_#111827] -translate-y-0.5" : "bg-card text-foreground hover:bg-secondary/70 shadow-[2px_2px_0_#111827]"
+          }`}
+        >
+          <ChefHat className="h-3.5 w-3.5" />
+          {t("recipesTitle") || "Recipes"}
+          <span className={`ml-0.5 inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full text-[10px] px-1 ${view === "recipes" ? "bg-[#111827] text-[#78a71b]" : "bg-[#111827]/10 text-foreground"}`}>
+            {recipes.length}
+          </span>
+        </button>
+      </div>
+
+      {/* Results */}
       {loading ? (
         <div className="grid gap-3 sm:grid-cols-2">
           {[0, 1, 2, 3].map((i) => (
@@ -184,25 +218,49 @@ export default function Community() {
         </div>
       ) : error ? (
         <div className="text-center py-12 text-sm text-destructive">{error}</div>
-      ) : plans.length === 0 ? (
-        <div className="bba-t bg-[#78a71b] text-[#111827] p-8 text-center space-y-3">
+      ) : view === "plans" ? (
+        plans.length === 0 ? (
+          <div className="bba-t bg-[#78a71b] text-[#111827] p-8 text-center space-y-3">
+            <div className="mx-auto h-14 w-14 rounded-2xl bg-white border-[3px] border-[#111827] shadow-[3px_3px_0_#111827] flex items-center justify-center">
+              <Users className="h-7 w-7 text-[#111827]" />
+            </div>
+            <p className="text-[#111827] font-semibold text-sm">
+              {t("communityEmpty") || "No community plans yet. Be the first to share!"}
+            </p>
+          </div>
+        ) : (
+          <motion.div layout className="grid gap-3 sm:grid-cols-2">
+            {plans.map((plan, i) => (
+              <motion.div
+                key={plan.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: i * 0.05 }}
+              >
+                <CommunityPlanCard plan={plan} onOpen={(p) => setSelectedId(p.id)} />
+              </motion.div>
+            ))}
+          </motion.div>
+        )
+      ) : recipes.length === 0 ? (
+        <div className="bba-t bg-[#FFB020] text-[#111827] p-8 text-center space-y-3">
           <div className="mx-auto h-14 w-14 rounded-2xl bg-white border-[3px] border-[#111827] shadow-[3px_3px_0_#111827] flex items-center justify-center">
-            <Users className="h-7 w-7 text-[#111827]" />
+            <ChefHat className="h-7 w-7 text-[#111827]" />
           </div>
           <p className="text-[#111827] font-semibold text-sm">
-            {t("communityEmpty") || "No community plans yet. Be the first to share!"}
+            {t("communityNoRecipes") || "No community recipes for this diet yet."}
           </p>
         </div>
       ) : (
         <motion.div layout className="grid gap-3 sm:grid-cols-2">
-          {plans.map((plan, i) => (
+          {recipes.map((entry, i) => (
             <motion.div
-              key={plan.id}
+              key={entry.signature + "_" + entry.planId}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: i * 0.05 }}
             >
-              <CommunityPlanCard plan={plan} onOpen={(p) => setSelectedId(p.id)} />
+              <CommunityRecipeCard entry={entry} />
             </motion.div>
           ))}
         </motion.div>

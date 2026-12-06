@@ -172,8 +172,39 @@ export default async function (req: Request): Promise<Response> {
       };
     });
 
+    // Flatten embedded on-demand recipes from visible (diet-filtered) plans
+    // so the community page can browse individual recipes by the same diet.
+    const recipes: any[] = [];
+    for (const p of visiblePlans) {
+      if (p.recipes && typeof p.recipes === "object" && !Array.isArray(p.recipes)) {
+        const owner = nameMap[p.created_by_id] || "Community Member";
+        for (const [sig, val] of Object.entries(p.recipes as Record<string, any>)) {
+          const v = val;
+          if (!v || typeof v !== "object") continue;
+          const r = v.recipe || {};
+          recipes.push({
+            signature: sig,
+            planId: p.id,
+            planName: p.name,
+            diet: p.diet,
+            ownerDisplayName: owner,
+            mealName: v.mealName || r.title || "",
+            recipe: {
+              title: r.title || v.mealName || "",
+              prep_time: r.prepTime ?? r.prep_time,
+              cook_time: r.cookTime ?? r.cook_time,
+              servings: r.servings,
+              ingredients: Array.isArray(r.ingredients) ? r.ingredients : [],
+              steps: Array.isArray(r.steps) ? r.steps : [],
+            },
+          });
+        }
+      }
+    }
+
     return Response.json({
       items,
+      recipes: recipes.slice(0, 80),
       next_cursor: plansPage.next_cursor,
       has_more: plansPage.has_more,
     });
