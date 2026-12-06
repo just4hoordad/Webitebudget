@@ -106,11 +106,11 @@ export default function BudgetEasyEssentials({
       <EditionStations labels={[t('monthlyBudget'),t('preferredStores'),t('durationDays'),t('numberOfPeople')]} className="bba-t bg-card p-5 sm:p-6 space-y-6">
         {/* Budget */}
         <div className="space-y-3">
-          <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
+          <label className="edition-step-label text-sm font-heading font-black text-foreground flex items-center gap-2">
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#FFB020] text-[#111827] border-2 border-[#111827] text-xs">1</span>
             {t("monthlyBudget")}
           </label>
-          <div className="rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4 space-y-4">
+          <div className="edition-budget-panel rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4 space-y-4">
             <BudgetInput value={budget[0]} onChange={(v) => setBudget([v])} label={t("monthlyBudget")} />
             <Slider
               min={0}
@@ -131,7 +131,7 @@ export default function BudgetEasyEssentials({
         {/* Stores */}
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
+            <label className="edition-step-label text-sm font-heading font-black text-foreground flex items-center gap-2">
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#FF8FB5] text-[#111827] border-2 border-[#111827] text-xs">2</span>
               <Store className="h-4 w-4 text-primary" />
               {t("preferredStores") || "Preferred stores"}
@@ -185,7 +185,7 @@ export default function BudgetEasyEssentials({
 
         {/* Duration */}
         <div className="space-y-3">
-          <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
+          <label className="edition-step-label text-sm font-heading font-black text-foreground flex items-center gap-2">
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#7DD3FC] text-[#111827] border-2 border-[#111827] text-xs">3</span>
             {t("durationDays") || "Duration"}
           </label>
@@ -196,7 +196,7 @@ export default function BudgetEasyEssentials({
 
         {/* People */}
         <div className="space-y-3">
-          <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
+          <label className="edition-step-label text-sm font-heading font-black text-foreground flex items-center gap-2">
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#78a71b] text-[#111827] border-2 border-[#111827] text-xs">4</span>
             {t("numberOfPeople")}
           </label>

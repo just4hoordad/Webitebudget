@@ -744,9 +744,3 @@
   border-color: #E5DBFA;
   box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
 }
-
-/* The default button component uses hard-coded arcade hex values; in the
-   alternative themes we soften it to match each design's surface language. */
-.theme-basket button[class*="bg-[#78a71b]"] { background-color: #256541 !important; color: #FFFBEF !important; border-color: #262A21 !important; box-shadow: 3px 3px 0 #262A21 !important; }
-.theme-prep button[class*="bg-[#78a71b]"] { background-color: #F6AE72 !important; color: #103F43 !important; border-color: #103F43 !important; box-shadow: 0 5px 0 #103F43 !important; }
-.theme-market button[class*="bg-[#78a71b]"] { background-color: #FFCE82 !important; color: #432352 !important; border-color: #432352 !important; box-shadow: 4px 4px 0 #432352 !important; }

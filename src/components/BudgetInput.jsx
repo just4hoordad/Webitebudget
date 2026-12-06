@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import { Euro } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -30,16 +30,18 @@ const HINT = {
 
 export default function BudgetInput({ value, onChange, label }) {
   const { currentLanguage } = useLanguage();
+  const id = useId();
   const [draft, setDraft] = useState(String(value));
   useEffect(() => { setDraft(String(value)); }, [value]);
 
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between">
-        <label className="text-sm font-medium text-foreground">{label}</label>
-        <div className="flex items-center gap-1 bg-[#FFB020] text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0_#111827] font-heading font-black text-xl px-3 py-1 rounded-xl">
+        <label htmlFor={id} className="budget-input-label text-sm font-medium text-foreground">{label}</label>
+        <div className="edition-amount flex items-center gap-1 bg-[#FFB020] text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0_#111827] font-heading font-black text-xl px-3 py-1 rounded-xl">
           <Euro className="h-5 w-5 shrink-0" />
           <input
+            id={id}
             type="number"
             inputMode="numeric"
             min={0}

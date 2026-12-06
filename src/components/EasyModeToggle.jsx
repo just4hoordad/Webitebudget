@@ -22,6 +22,7 @@ export default function EasyModeToggle({ mode, onChange }) {
     <button
       type="button"
       onClick={() => onChange(val)}
+      aria-pressed={mode === val}
       className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-4 rounded-full text-sm font-heading font-extrabold transition-all ${
         mode === val ? "bg-[#78a71b] text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0_#111827]" : "text-muted-foreground hover:text-foreground"
       }`}
@@ -31,7 +32,7 @@ export default function EasyModeToggle({ mode, onChange }) {
     </button>
   );
   return (
-    <div className="inline-flex items-center gap-1 p-1.5 rounded-full bg-card border-[3px] border-[#111827] dark:border-[#78a71b] shadow-[4px_4px_0_#111827] dark:shadow-[4px_4px_0_#000]">
+    <div className="edition-mode-toggle inline-flex items-center gap-1 p-1.5 rounded-full bg-card border-[3px] border-[#111827] dark:border-[#78a71b] shadow-[4px_4px_0_#111827] dark:shadow-[4px_4px_0_#000]">
       {item("easy", Sparkles, l.easy)}
       {item("detailed", SlidersHorizontal, l.detailed)}
     </div>

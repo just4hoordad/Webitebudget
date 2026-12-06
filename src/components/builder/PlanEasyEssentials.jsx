@@ -99,7 +99,7 @@ export default function PlanEasyEssentials({ diet, setDiet, days, setDays, peopl
     <div className="space-y-5">
       <EditionStations labels={[t('dietPreference'),t('preferredStores'),t('numberOfPeople'),t('durationDays')]} className="bba-t bg-card p-5 sm:p-6 space-y-6">
         <div className="space-y-3">
-          <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
+          <label className="edition-step-label text-sm font-heading font-black text-foreground flex items-center gap-2">
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#78a71b] text-[#111827] border-2 border-[#111827] text-xs">1</span>
             {t("dietPreference") || "Diet"}
           </label>
@@ -127,7 +127,7 @@ export default function PlanEasyEssentials({ diet, setDiet, days, setDays, peopl
         {/* Stores */}
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
+            <label className="edition-step-label text-sm font-heading font-black text-foreground flex items-center gap-2">
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#FF8FB5] text-[#111827] border-2 border-[#111827] text-xs">2</span>
               <Store className="h-4 w-4 text-primary" />
               {t("preferredStores") || "Preferred stores"}
@@ -180,7 +180,7 @@ export default function PlanEasyEssentials({ diet, setDiet, days, setDays, peopl
         </div>
 
         <div className="space-y-3">
-          <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
+          <label className="edition-step-label text-sm font-heading font-black text-foreground flex items-center gap-2">
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#FFB020] text-[#111827] border-2 border-[#111827] text-xs">3</span>
             {t("numberOfPeople")}
           </label>
@@ -199,7 +199,7 @@ export default function PlanEasyEssentials({ diet, setDiet, days, setDays, peopl
         </div>
 
         <div className="space-y-3">
-          <label className="text-sm font-heading font-black text-foreground flex items-center gap-2">
+          <label className="edition-step-label text-sm font-heading font-black text-foreground flex items-center gap-2">
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#7DD3FC] text-[#111827] border-2 border-[#111827] text-xs">4</span>
             {t("durationDays") || "Duration"}
           </label>
