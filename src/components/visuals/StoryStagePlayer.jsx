@@ -52,7 +52,7 @@ export default function StoryStagePlayer({
   if (wide) {
     return (
       <div
-        className="bba-t bg-card text-card-foreground select-none"
+        className="bento-story bba-t bg-card text-card-foreground select-none"
         aria-label={ariaLabel}
       >
         {headerLabel && (
@@ -174,7 +174,7 @@ export default function StoryStagePlayer({
   }
 
   return (
-    <div className="w-full flex flex-col gap-2.5 select-none" aria-label={ariaLabel}>
+    <div className="bento-story w-full flex flex-col gap-2.5 select-none" aria-label={ariaLabel}>
       <div
         onClick={handleAdvance}
         role="button"

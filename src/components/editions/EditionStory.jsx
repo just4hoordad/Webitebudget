@@ -19,7 +19,7 @@ export default function EditionStory({ stages, stageMeta, stage, playing, toggle
           <span className="edition-story-meta"><span>{badge}</span><span>{pill}</span></span>
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={stage} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : .14 }} className="edition-story-copy">
-              <Icon className="edition-story-icon" aria-hidden="true" />
+              <span className="edition-story-art" aria-hidden="true"><Icon className="edition-story-icon" /></span>
               <span><strong>{title}</strong><span>{caption}</span></span>
             </motion.span>
           </AnimatePresence>
