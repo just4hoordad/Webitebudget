@@ -342,7 +342,7 @@ export default function BudgetForm() {
               <SpendModeSelector value={spendMode} onChange={setSpendMode} />
 
               {/* Duration */}
-              <div className="rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4">
+              <div className="edition-duration-panel rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4">
                 <DurationInput value={Number(days) || 1} onChange={setDays} label={t("durationDays") || "Duration"} max={maxDays} />
               </div>
 

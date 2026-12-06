@@ -168,7 +168,7 @@ export default function BudgetEasyEssentials({
           </div>
           {isPro ? (
             <p className="text-xs font-bold text-muted-foreground flex items-center gap-1.5">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#FFB020] border border-[#111827] shrink-0" />
+              <span className="edition-store-hint-dot inline-block w-2 h-2 rounded-full bg-[#FFB020] border border-[#111827] shrink-0" />
               {proHint}
             </p>
           ) : (
@@ -189,7 +189,7 @@ export default function BudgetEasyEssentials({
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#7DD3FC] text-[#111827] border-2 border-[#111827] text-xs">3</span>
             {t("durationDays") || "Duration"}
           </label>
-          <div className="rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4">
+          <div className="edition-duration-panel rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4">
             <DurationInput value={Number(days) || 1} onChange={setDays} max={maxDays} />
           </div>
         </div>

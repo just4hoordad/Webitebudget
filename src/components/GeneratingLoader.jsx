@@ -90,7 +90,7 @@ export default function GeneratingLoader({ type = "grocery", stores }) {
     <div className="edition-generation bba-t bg-card text-card-foreground p-0 overflow-hidden">
       {/* Header */}
       <div
-        className={`${
+        className={`edition-loader-heading ${
           isPlan ? "bg-[#FFB020]" : "bg-[#78a71b]"
         } text-[#111827] border-b-[3px] border-[#111827] px-5 py-4 flex items-center gap-3.5`}
       >
@@ -153,7 +153,7 @@ export default function GeneratingLoader({ type = "grocery", stores }) {
       </div>
 
       {/* Progress bar */}
-      <div className="px-5 pb-5 pt-3.5 border-t-[2.5px] border-[#111827] dark:border-[#78a71b] bg-[#F3F8E6] dark:bg-secondary">
+      <div className="edition-loader-meter px-5 pb-5 pt-3.5 border-t-[2.5px] border-[#111827] dark:border-[#78a71b] bg-[#F3F8E6] dark:bg-secondary">
         <div className="flex items-center justify-between mb-2">
           <p className="text-xs font-heading font-black uppercase tracking-wider text-[#111827] dark:text-foreground">
             ⚡ {isPlan ? t("gen_progress_plan") : t("gen_progress_grocery")}

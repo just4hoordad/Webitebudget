@@ -15,7 +15,7 @@ export default function ProLockBadge({
       ? "px-2.5 py-0.5 text-[10px] gap-1"
       : "px-1.5 py-0.5 text-[9px] gap-0.5";
 
-  const baseCls = `inline-flex items-center font-heading font-black uppercase tracking-wider rounded-full bg-[#FFB020] text-[#111827] border-[1.5px] border-[#111827] shadow-[1.5px_1.5px_0_#111827] leading-none shrink-0 select-none ${sizeCls} ${className}`;
+  const baseCls = `edition-lock-badge inline-flex items-center font-heading font-black uppercase tracking-wider rounded-full bg-[#FFB020] text-[#111827] border-[1.5px] border-[#111827] shadow-[1.5px_1.5px_0_#111827] leading-none shrink-0 select-none ${sizeCls} ${className}`;
 
   if (onClick) {
     return (

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause } from "lucide-react";
+import { useDesignTheme } from '@/lib/DesignThemeContext';
+import EditionStory from '@/components/editions/EditionStory';
 
 export default function StoryStagePlayer({
   stages,
@@ -14,6 +16,7 @@ export default function StoryStagePlayer({
   onInteract,
 }) {
   const location = useLocation();
+  const { theme } = useDesignTheme();
   const [stage, setStage] = useState(0);
   const [playing, setPlaying] = useState(true);
 
@@ -36,6 +39,11 @@ export default function StoryStagePlayer({
     setStage((prev) => (prev + 1) % stages.length);
     onInteract?.();
   };
+
+  if (theme !== 'bento') {
+    return <EditionStory {...{ stages, stageMeta, stage, playing, headerLabel, replayLabel, ariaLabel, wide }}
+      toggle={() => setPlaying((p) => !p)} select={handleSelectStage} advance={handleAdvance} />;
+  }
 
   const activeCopy = stages[stage] || stages[0];
   const activeMeta = stageMeta[stage] || stageMeta[0];

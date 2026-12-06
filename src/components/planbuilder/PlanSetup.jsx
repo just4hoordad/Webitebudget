@@ -124,7 +124,7 @@ export default function PlanSetup({ diet, setDiet, days, setDays, people, setPeo
       </SetupPart>
 
       <SetupPart part="days" icon={CalendarDays} label={t("durationDays") || "Duration"}>
-        <div className={`rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4 ${disabledCls("days")}`}>
+        <div className={`edition-duration-panel rounded-2xl bg-[#F3F8E6] dark:bg-secondary border-2 border-[#111827] dark:border-[#78a71b] p-4 ${disabledCls("days")}`}>
           <DurationInput value={days} onChange={setDays} onCommit={() => completePart("days")} max={maxDays} />
         </div>
       </SetupPart>
