@@ -49,6 +49,15 @@ a.bba-t,.bba-btn{cursor:pointer;text-decoration:none;color:inherit}
 @keyframes bbaHeroFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-4px) rotate(.4deg)}}
 @media(prefers-reduced-motion:no-preference){.bba-hero .bba-b1{animation:bbaHeroPulse 2.4s ease-in-out infinite,bbaHeroFloat 3.6s ease-in-out infinite}}
 .bba-hero .bba-b1:hover{animation-play-state:paused}
+.bba-hero-pointers{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.bba-spark{position:absolute;display:block;filter:drop-shadow(1.5px 1.5px 0 #111827)}
+.bba-point-hand{position:absolute;width:44px;height:44px;filter:drop-shadow(2px 2px 0 #111827);z-index:2}
+.bba-point-hand-tl{top:34%;left:2%}
+.bba-point-arrow{position:absolute;width:96px;height:64px;top:38%;right:4%;filter:drop-shadow(2px 2px 0 #111827);z-index:2}
+.bba-point-trail{position:absolute;bottom:18%;left:10%;display:flex;gap:8px;z-index:2}
+.bba-point-trail span{display:block;width:8px;height:8px;border-radius:50%;background:#FFB020;border:2px solid #111827;box-shadow:1.5px 1.5px 0 #111827}
+@media(max-width:480px){.bba-point-hand-tl{top:30%;left:0}.bba-point-arrow{width:72px;right:2%}.bba-point-trail{left:6%;bottom:14%}}
+@media(prefers-reduced-motion:reduce){.bba-hero-pointers{display:none}}
 .bba-f{display:flex;flex-direction:column;gap:12px;align-items:flex-start;height:100%}
 .bba-ic{flex:none;width:48px;height:48px;border:3px solid #111827;border-radius:16px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:3px 3px 0 #111827}
 .bba-ic svg{width:24px;height:24px}
