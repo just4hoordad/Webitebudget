@@ -31,7 +31,12 @@ a.bba-t,.bba-btn{cursor:pointer;text-decoration:none;color:inherit}
 .bba-b1{background:#78a71b}.bba-b2{background:#fff}
 .bba-btn svg{width:18px;height:18px}
 .bba-hero .bba-acts{gap:12px;padding-top:4px;align-items:stretch}
-.bba-hero .bba-b1{position:relative;isolation:isolate;overflow:hidden;justify-content:space-between;gap:16px;min-height:68px;padding:10px 12px 10px 24px;font-size:clamp(1.25rem,3vw,1.55rem);line-height:1.13;letter-spacing:-.035em;background:linear-gradient(110deg,hsl(80 85% 69%),hsl(80 76% 54%) 68%,hsl(80 72% 46%));box-shadow:0 5px 0 #111827,inset 0 2px 0 rgba(255,255,255,.55)}
+.bba-hero .bba-acts{align-items:center}
+.bba-hero .bba-b1{position:relative;isolation:isolate;overflow:visible;justify-content:space-between;gap:16px;min-height:78px;padding:12px 14px 12px 26px;font-size:clamp(1.4rem,4.2vw,1.75rem);line-height:1.05;letter-spacing:-.035em;background:linear-gradient(110deg,hsl(80 90% 72%),hsl(80 80% 55%) 64%,hsl(80 76% 47%));box-shadow:0 6px 0 #111827,0 14px 28px -8px rgba(120,167,27,.6),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(17,24,39,.18)}
+.bba-hero .bba-b1::after{content:'';position:absolute;inset:0;border-radius:999px;background:radial-gradient(circle at 18% 50%,rgba(255,255,255,.5),transparent 45%);pointer-events:none;z-index:0}
+.bba-hero .bba-b1>span,.bba-hero .bba-b1>svg{position:relative;z-index:1}
+.bba-hero .bba-b1 .bba-hero-badge{position:absolute;top:-9px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#FF3E7F;color:#fff;border:2px solid #111827;border-radius:999px;box-shadow:2px 2px 0 #111827;transform:rotate(6deg)}
+.bba-hero .bba-b1 .bba-hero-badge svg{width:11px;height:11px;padding:0;background:transparent;stroke:#fff}
 .bba-hero .bba-b1::before{content:'';position:absolute;z-index:-1;inset:0 0 0 60%;background:repeating-linear-gradient(-60deg,transparent 0 9px,rgba(255,255,255,.18) 9px 14px);pointer-events:none}
 .bba-hero .bba-b1 svg{flex:none;width:40px;height:40px;padding:10px;border-radius:50%;background:#111827;stroke:hsl(80 85% 72%);transition:transform .18s ease}
 .bba-hero .bba-b1:focus-visible{outline:3px solid currentColor;outline-offset:5px}
@@ -39,6 +44,8 @@ a.bba-t,.bba-btn{cursor:pointer;text-decoration:none;color:inherit}
 .bba-hero .bba-b2{align-self:center;flex:none;min-height:44px;max-width:100%;padding:4px 12px;border:0;box-shadow:none;background:transparent;color:hsl(var(--foreground));font-weight:700;font-size:.875rem}
 .bba-hero .bba-b2:hover{text-decoration:underline;text-underline-offset:3px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.bba-hero .bba-b1:hover svg{transform:translateX(3px)}}
+@keyframes bbaHeroPulse{0%,100%{box-shadow:0 6px 0 #111827,0 14px 28px -8px rgba(120,167,27,.6),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(17,24,39,.18)}50%{box-shadow:0 6px 0 #111827,0 18px 38px -6px rgba(120,167,27,.8),inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(17,24,39,.18)}}
+@media(prefers-reduced-motion:no-preference){.bba-hero .bba-b1{animation:bbaHeroPulse 2.4s ease-in-out infinite}}
 .bba-f{display:flex;flex-direction:column;gap:12px;align-items:flex-start;height:100%}
 .bba-ic{flex:none;width:48px;height:48px;border:3px solid #111827;border-radius:16px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:3px 3px 0 #111827}
 .bba-ic svg{width:24px;height:24px}
