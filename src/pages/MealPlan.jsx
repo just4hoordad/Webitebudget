@@ -1122,7 +1122,7 @@ Return only the days that have meals to regenerate.`;
 
              {weeklyPlan.weeks.map((week, weekIndex) => (
                <div key={weekIndex} className="space-y-3">
-                 <span className="inline-block font-heading font-black text-xs uppercase tracking-wider bg-[#111827] text-[#F3F8E6] px-3 py-1 rounded-xl shadow-[2.5px_2.5px_0_#78a71b]">
+                 <span className="wmg-week-label inline-block font-heading font-black text-xs uppercase tracking-wider bg-[#111827] text-[#F3F8E6] px-3 py-1 rounded-xl shadow-[2.5px_2.5px_0_#78a71b]">
                    {t("weekLabel", { n: week.week })}
                  </span>
                  <WeekMealGrid

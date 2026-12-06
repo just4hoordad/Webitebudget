@@ -6,16 +6,16 @@ export default function MacroBreakdown({ macros, dailyKcal, L }) {
     { key: "fats", label: L("fats", "Fats"), hint: L("fatsHint", "hormones & taste"), kcalPerG: 9, bar: "bg-rose-500", dot: "bg-rose-500" },
   ];
   return (
-    <div className="bg-card border border-border rounded-2xl p-4 space-y-3">
+    <div className="edition-macro-breakdown bg-card border border-border rounded-2xl p-4 space-y-3">
       <h3 className="font-heading font-semibold text-xs uppercase tracking-wide text-muted-foreground">{L("macros", "Macros")}</h3>
       <div className="flex h-3 w-full overflow-hidden rounded-full">
-        {items.map((m) => <div key={m.key} className={m.bar} style={{ width: `${macros[m.key]}%` }} />)}
+        {items.map((m) => <div key={m.key} className={m.bar} data-macro={m.key} style={{ width: `${macros[m.key]}%` }} />)}
       </div>
       <div className="grid grid-cols-3 gap-2">
         {items.map((m) => (
           <div key={m.key} className="rounded-xl bg-muted/40 px-3 py-2.5">
             <div className="flex items-center gap-1.5">
-              <span className={`h-2 w-2 rounded-full ${m.dot}`} />
+              <span data-macro={m.key} className={`h-2 w-2 shrink-0 rounded-full ${m.dot}`} />
               <span className="text-xs font-medium text-foreground">{m.label}</span>
             </div>
             <p className="font-heading text-lg font-bold text-foreground mt-1">{macros[m.key]}%</p>

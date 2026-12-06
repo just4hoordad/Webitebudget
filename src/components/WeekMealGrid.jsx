@@ -110,7 +110,7 @@ export default function WeekMealGrid({
                       toggle(dayIdx);
                     }
                   }}
-                  className="relative z-[2] grid grid-cols-[24px_minmax(0,1fr)_auto] items-center gap-2 sm:gap-3 py-2.5 sm:py-3 min-h-[46px] cursor-pointer select-none rounded-xl hover:bg-[#F3F8E6]/55 dark:hover:bg-secondary/45 transition-colors -mx-1 px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78a71b]"
+                  className="wmg-day-summary relative z-[2] grid grid-cols-[24px_minmax(0,1fr)_auto] items-center gap-2 sm:gap-3 py-2.5 sm:py-3 min-h-[46px] cursor-pointer select-none rounded-xl hover:bg-[#F3F8E6]/55 dark:hover:bg-secondary/45 transition-colors -mx-1 px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78a71b]"
                 >
                   {/* Timeline Node */}
                   <span className="flex items-center justify-center">
@@ -151,6 +151,7 @@ export default function WeekMealGrid({
                           e.stopPropagation();
                           onToggleCookingDay(weekIndex, dayIdx);
                         }}
+                        aria-pressed={cooking}
                         className={`font-heading font-black text-[10px] sm:text-[11px] leading-none capitalize px-2.5 py-1.5 rounded-full border-[1.5px] border-[#111827] shadow-[1.5px_1.5px_0_#111827] whitespace-nowrap transition-colors ${
                           cooking
                             ? "bg-[#78a71b] text-[#111827] hover:bg-[#8bc121]"
@@ -193,7 +194,7 @@ export default function WeekMealGrid({
                       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="ml-6 sm:ml-7 mb-3 pl-3 border-l-[2.5px] border-[#78a71b] flex flex-col md:border-l-0 md:pl-0 md:pt-1 md:grid md:grid-cols-3 md:gap-2.5">
+                      <div className="wmg-meals ml-6 sm:ml-7 mb-3 pl-3 border-l-[2.5px] border-[#78a71b] flex flex-col md:border-l-0 md:pl-0 md:pt-1 md:grid md:grid-cols-3 md:gap-2.5">
                         {MEAL_TYPES.map(({ type, labelKey }, mIdx) => (
                           <WeekMealRow
                             key={type}
